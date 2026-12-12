@@ -7,7 +7,9 @@ import { Building2, Search, Sparkles, Video as VideoIcon } from "lucide-react";
 import type { TagState } from "@/lib/types";
 import { TAG_BY_ID } from "@/lib/tags";
 import { DEALBREAKERS } from "@/lib/dealbreakers";
+import type { Platform } from "@/lib/types";
 import { Icon } from "./Icon";
+import { Thumb } from "./Thumb";
 
 export interface CardData {
   slug: string;
@@ -16,6 +18,7 @@ export interface CardData {
   kind: "area" | "building";
   videoCount: number;
   coverThumbnail: string | null;
+  coverPlatform: Platform | null;
   lowData: boolean;
   tags: { tagId: string; state: TagState; videoCount: number }[];
 }
@@ -34,9 +37,8 @@ export function CompactAreaCard({ c, focusTags = EMPTY_FOCUS, eagerThumbnail = f
       className="group flex min-h-[88px] items-center gap-3 rounded-[20px] border border-line bg-surface p-2.5 shadow-sm transition hover:shadow-md"
     >
       <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-none-bg">
-        {c.coverThumbnail && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={c.coverThumbnail} alt="" loading={eagerThumbnail ? "eager" : "lazy"} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+        {c.coverThumbnail && c.coverPlatform && (
+          <Thumb src={c.coverThumbnail} platform={c.coverPlatform} loading={eagerThumbnail ? "eager" : "lazy"} className="absolute inset-0" />
         )}
       </span>
       <span className="min-w-0 flex-1">
@@ -156,9 +158,8 @@ export function Home({ cards }: { cards: CardData[] }) {
         <div className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2">
           {mostTalked.map((card, index) => (
             <Link key={card.slug} href={`/b/${card.slug}`} className="group relative aspect-[4/5] w-[64vw] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-none-bg shadow-sm">
-              {card.coverThumbnail && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={card.coverThumbnail} alt="" loading={index === 0 ? "eager" : "lazy"} referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+              {card.coverThumbnail && card.coverPlatform && (
+                <Thumb src={card.coverThumbnail} platform={card.coverPlatform} loading={index === 0 ? "eager" : "lazy"} className="absolute inset-0" />
               )}
               <span className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80" />
               <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-ink">#{index + 1}</span>

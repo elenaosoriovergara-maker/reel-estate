@@ -16,6 +16,7 @@ export default async function Page() {
       kind: b.kind,
       videoCount: b.videoCount,
       coverThumbnail: b.coverThumbnail,
+      coverPlatform: b.coverThumbnail ? b.videos.find((video) => video.thumbnailUrl === b.coverThumbnail)?.platform ?? null : null,
       lowData: b.lowData,
       tags: b.tags.map((tag) => ({ tagId: tag.tagId, state: tag.state, videoCount: tag.videoCount })),
     }));

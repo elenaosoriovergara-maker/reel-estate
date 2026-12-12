@@ -1,22 +1,13 @@
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { Video } from "@/lib/types";
 import { fmtDate, fmtViews, PLATFORM_LABEL } from "@/lib/format";
+import { Thumb } from "./Thumb";
 
 export function VideoThumb({ v, className = "", showViews = false }: { v: Video; className?: string; showViews?: boolean }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-none-bg ${className}`}>
-      {v.thumbnailUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={v.thumbnailUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-      )}
-      <span className="absolute inset-0 grid place-items-center">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white"><Play size={16} fill="currentColor" /></span>
-      </span>
-      <span className="absolute left-1.5 top-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-        {PLATFORM_LABEL[v.platform]}
-      </span>
+    <Thumb src={v.thumbnailUrl} platform={v.platform} showControls className={`relative overflow-hidden rounded-xl bg-none-bg ${className}`}>
       {showViews && <span className="absolute bottom-1.5 right-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[10px] font-semibold text-white">{fmtViews(v.views)} views</span>}
-    </div>
+    </Thumb>
   );
 }
 

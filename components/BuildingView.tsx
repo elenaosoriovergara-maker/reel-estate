@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckSquare, Quote, Video as VideoIcon, Eye, MessageSquare, X, ThumbsUp, AlertTriangle, Info, Sparkles } from "lucide-react";
 import type { Building, TagSummary, Video } from "@/lib/types";
@@ -16,14 +16,14 @@ function categoryId(category: string) {
   return `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
-function TagTile({ t, onOpen, highlight }: { t: TagSummary; onOpen: () => void; highlight: boolean }) {
+function TagTile({ t, onOpen, highlight }: { t: TagSummary; onOpen: (opener: HTMLButtonElement) => void; highlight: boolean }) {
   const def = TAG_BY_ID[t.tagId];
   const m = STATE_META[t.state];
   const disabled = t.state === "none";
   return (
     <button
       type="button"
-      onClick={onOpen}
+      onClick={(event) => onOpen(event.currentTarget)}
       disabled={disabled}
       aria-label={`${def.label}: ${m.label}. ${t.summaryLine}`}
       className={`flex min-h-[112px] flex-col items-start gap-2 rounded-[20px] border p-3 text-left shadow-sm transition ${m.cls} ${
@@ -40,23 +40,61 @@ function TagTile({ t, onOpen, highlight }: { t: TagSummary; onOpen: () => void; 
   );
 }
 
+const FOCUSABLE_SELECTOR = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+
+function useSheetFocus(
+  panelRef: { current: HTMLDivElement | null },
+  closeRef: { current: HTMLButtonElement | null },
+  onClose: () => void,
+) {
+  useEffect(() => {
+    closeRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
+        .filter((element) => element.getClientRects().length > 0);
+      if (!focusable.length) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const active = document.activeElement;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [closeRef, onClose, panelRef]);
+}
+
 function EvidenceSheet({ t, videos, onClose }: { t: TagSummary; videos: Map<string, Video>; onClose: () => void }) {
   const def = TAG_BY_ID[t.tagId];
   const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useSheetFocus(panelRef, closeRef, onClose);
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <button className="absolute inset-0 bg-black/40" aria-label="Close" onClick={onClose} tabIndex={-1} />
-      <div className="sheet-in relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-2xl sm:rounded-3xl">
+      <div ref={panelRef} tabIndex={-1} className="sheet-in relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-2xl sm:rounded-3xl">
         <div className="sticky top-0 z-10 -mx-5 -mt-5 mb-3 bg-surface px-5 pb-3 pt-3">
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line sm:hidden" />
           <div className="flex items-start justify-between gap-3">
@@ -86,7 +124,8 @@ function EvidenceSheet({ t, videos, onClose }: { t: TagSummary; videos: Map<stri
                         {e.sentiment === "good" ? <ThumbsUp size={11} /> : <AlertTriangle size={11} />} {e.sentiment === "good" ? "Positive" : "Problem"}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-bg px-2 py-0.5 text-[11px] font-medium text-muted">
-                        {e.evidenceType === "seen" ? <Eye size={11} /> : <MessageSquare size={11} />} {e.evidenceType === "seen" ? "Seen in video" : "Said by resident"}
+                        {e.evidenceType === "seen" ? <Eye size={11} /> : <MessageSquare size={11} />}
+                        {e.evidenceType === "seen" ? "Seen in video" : `Said by ${v.speakerType === "advert" ? "advertiser" : v.speakerType}`}
                       </span>
                     </div>
                     <p className="flex gap-1 text-sm italic"><Quote size={12} className="mt-1 shrink-0 text-muted" />“{e.quote}”</p>
@@ -104,6 +143,9 @@ function EvidenceSheet({ t, videos, onClose }: { t: TagSummary; videos: Map<stri
 }
 
 function Checklist({ b, onClose }: { b: Building; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useSheetFocus(panelRef, closeRef, onClose);
   const items = b.tags
     .filter((t) => t.state === "watch" || t.state === "mixed" || (t.state === "once" && t.problemCount > 0))
     .map((t) => ({ t, q: `Ask about ${TAG_BY_ID[t.tagId].label.toLowerCase()}: ${t.summaryLine.toLowerCase()}.` }));
@@ -111,10 +153,10 @@ function Checklist({ b, onClose }: { b: Building; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label="Viewing checklist">
       <button className="absolute inset-0 bg-black/40" aria-label="Close" onClick={onClose} tabIndex={-1} />
-      <div className="sheet-in relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 sm:rounded-3xl">
+      <div ref={panelRef} tabIndex={-1} className="sheet-in relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 sm:rounded-3xl">
         <div className="flex min-h-11 items-center justify-between">
           <h2 className="font-display text-lg font-semibold">Viewing checklist</h2>
-          <button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-bg" aria-label="Close checklist"><X size={20} /></button>
+          <button ref={closeRef} onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-bg" aria-label="Close checklist"><X size={20} /></button>
         </div>
         <p className="mt-1 text-sm text-muted">Check these in person at {b.name}.</p>
         <ul className="mt-4 space-y-2">
@@ -151,6 +193,8 @@ function Checklist({ b, onClose }: { b: Building; onClose: () => void }) {
 export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [checklist, setChecklist] = useState(false);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const restoreFocusRef = useRef(false);
   const [focus, setFocus] = useState<string | null>(null);
   const videos = useMemo(() => new Map(b.videos.map((v) => [v.id, v])), [b.videos]);
   const byId = useMemo(() => new Map(b.tags.map((t) => [t.tagId, t])), [b.tags]);
@@ -159,6 +203,18 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
   const watch = b.tags.filter((t) => t.state === "watch" || t.state === "mixed").sort((a, c) => c.problemCount - a.problemCount).slice(0, 3);
   const summary = summarize(b);
   const openTag = open ? byId.get(open) : null;
+  const closeModal = useCallback(() => {
+    restoreFocusRef.current = true;
+    setOpen(null);
+    setChecklist(false);
+  }, []);
+
+  useEffect(() => {
+    if (open || checklist || !restoreFocusRef.current) return;
+    if (openerRef.current?.isConnected) openerRef.current.focus();
+    openerRef.current = null;
+    restoreFocusRef.current = false;
+  }, [open, checklist]);
 
   return (
     <main className="mx-auto max-w-5xl px-5 pb-10 pt-4">
@@ -322,7 +378,18 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
                 {cat}
               </h2>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {tags.map((t) => <TagTile key={t.tagId} t={t} onOpen={() => setOpen(t.tagId)} highlight={focusTags.has(t.tagId)} />)}
+                {tags.map((t) => (
+                  <TagTile
+                    key={t.tagId}
+                    t={t}
+                    onOpen={(opener) => {
+                      openerRef.current = opener;
+                      restoreFocusRef.current = false;
+                      setOpen(t.tagId);
+                    }}
+                    highlight={focusTags.has(t.tagId)}
+                  />
+                ))}
               </div>
             </div>
           );
@@ -338,14 +405,21 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 p-3 backdrop-blur">
         <div className="mx-auto max-w-5xl">
-        <button onClick={() => setChecklist(true)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 font-semibold text-white">
+        <button
+          onClick={(event) => {
+            openerRef.current = event.currentTarget;
+            restoreFocusRef.current = false;
+            setChecklist(true);
+          }}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 font-semibold text-white"
+        >
             <CheckSquare size={18} /> Viewing checklist
           </button>
         </div>
       </div>
 
-      {openTag && <EvidenceSheet t={openTag} videos={videos} onClose={() => setOpen(null)} />}
-      {checklist && <Checklist b={b} onClose={() => setChecklist(false)} />}
+      {openTag && <EvidenceSheet t={openTag} videos={videos} onClose={closeModal} />}
+      {checklist && <Checklist b={b} onClose={closeModal} />}
     </main>
   );
 }
