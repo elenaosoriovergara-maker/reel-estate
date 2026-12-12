@@ -5,6 +5,8 @@ import path from "path";
 const BASE = "https://connect.oriane.xyz";
 const BUNDLED_CACHE = path.join(process.cwd(), "data", "raw", "cache");
 const RUNTIME_CACHE = process.env.VERCEL ? "/tmp/reel-estate/cache" : BUNDLED_CACHE;
+const BUNDLED_CONTENT_CACHE = path.join(BUNDLED_CACHE, "content");
+const RUNTIME_CONTENT_CACHE = path.join(RUNTIME_CACHE, "content");
 
 export type Projection = "basic" | "default" | "full";
 
@@ -79,6 +81,54 @@ export async function searchContents(
     await fs.writeFile(path.join(RUNTIME_CACHE, filename), JSON.stringify(json));
   } catch {}
   return json;
+}
+
+export async function getContentsByIds(ids: string[], projection: Projection): Promise<OrianeContent[]> {
+  const contents = new Map<string, OrianeContent>();
+  const missing: string[] = [];
+  const cacheDirs = RUNTIME_CONTENT_CACHE === BUNDLED_CONTENT_CACHE
+    ? [BUNDLED_CONTENT_CACHE]
+    : [BUNDLED_CONTENT_CACHE, RUNTIME_CONTENT_CACHE];
+
+  for (const id of ids) {
+    let content: OrianeContent | null = null;
+    for (const dir of cacheDirs) {
+      try {
+        const cached = JSON.parse(await fs.readFile(path.join(dir, `${projection}-${encodeURIComponent(id)}.json`), "utf8"));
+        if (cached.id === id) {
+          content = cached as OrianeContent;
+          break;
+        }
+      } catch {}
+    }
+    if (content) contents.set(id, content);
+    else missing.push(id);
+  }
+
+  if (missing.length) {
+    const response = await searchContents(
+      { operator: "and", filters: { id: { includes: missing } } },
+      { limit: missing.length, projection },
+    );
+    try {
+      await fs.mkdir(RUNTIME_CONTENT_CACHE, { recursive: true });
+    } catch {}
+    for (const content of response.data.results) {
+      if (!missing.includes(content.id)) continue;
+      contents.set(content.id, content);
+      try {
+        await fs.writeFile(
+          path.join(RUNTIME_CONTENT_CACHE, `${projection}-${encodeURIComponent(content.id)}.json`),
+          JSON.stringify(content),
+        );
+      } catch {}
+    }
+  }
+
+  return ids.flatMap((id) => {
+    const content = contents.get(id);
+    return content ? [content] : [];
+  });
 }
 
 export async function walletBalance(): Promise<number | null> {

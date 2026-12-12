@@ -1,4 +1,4 @@
-import { searchContents, postUrl, type OrianeContent } from "./oriane";
+import { getContentsByIds, searchContents, postUrl, type OrianeContent } from "./oriane";
 import { classifySpeaker, extractFindings } from "./tagger";
 import { aggregate } from "./aggregate";
 import { hasLLM, prefilter, extractBatch, type Extraction } from "./llm";
@@ -55,8 +55,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   const ids = pre.slice(0, opts.detailed).map((c) => c.id);
   let detailed: OrianeContent[] = [];
   if (ids.length) {
-    const d = await searchContents({ operator: "and", filters: { id: { includes: ids } } }, { limit: ids.length, projection: "default" });
-    detailed = d.data.results;
+    detailed = await getContentsByIds(ids, "default");
   }
   const aliases = t.aliases.map((a) => a.toLowerCase());
   const relevant = detailed.filter((c) => aliases.some((a) => textOf(c).includes(a)) && c.profileHandle && c.platform && c.viewsCount != null && c.publishedAt);
