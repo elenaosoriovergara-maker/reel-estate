@@ -9,7 +9,7 @@
   "gym"
  ],
  "videoCount": 5,
- "latestVideoDate": "2026-10-10T10:23:17.000Z",
+ "latestVideoDate": "2026-12-04T18:26:33.000Z",
  "lowData": false,
  "tags": [
   {
@@ -114,7 +114,7 @@
      "sentiment": "problem",
      "evidenceType": "said",
      "quote": "Business Bay right now, they're doing a lot of construction",
-     "confidence": 1,
+     "confidence": 0.9,
      "videoId": "cnt_8b4bf2d72896267af1d302d91d08"
     }
    ]
@@ -310,18 +310,26 @@
   },
   {
    "tagId": "view",
-   "state": "once",
-   "videoCount": 1,
-   "goodCount": 1,
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
    "problemCount": 0,
-   "latestDate": "2026-10-10T10:23:17.000Z",
-   "summaryLine": "1 video reports it positively",
+   "latestDate": "2026-12-04T18:26:33.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
    "evidence": [
     {
      "tagId": "view",
      "sentiment": "good",
      "evidenceType": "said",
-     "quote": "this is the view we are in business bay now",
+     "quote": "show you the Burj view",
+     "confidence": 0.7,
+     "videoId": "cnt_75cb923ed5286ff9938ab952c366"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "we have the bridge view",
      "confidence": 0.9,
      "videoId": "cnt_9e45ed652f24761c1ae6cb889410"
     }
@@ -329,21 +337,13 @@
   },
   {
    "tagId": "shops",
-   "state": "good",
-   "videoCount": 2,
-   "goodCount": 2,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
    "latestDate": "2026-10-03T08:03:11.000Z",
-   "summaryLine": "2 of 2 videos report it positively",
+   "summaryLine": "1 video reports it positively",
    "evidence": [
-    {
-     "tagId": "shops",
-     "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "Casa Habibti in Business Bay for the girlies",
-     "confidence": 0.9,
-     "videoId": "cnt_fc589d9fc5cd4ab92a7558f3b06c"
-    },
     {
      "tagId": "shops",
      "sentiment": "good",
@@ -356,6 +356,19 @@
   }
  ],
  "videos": [
+  {
+   "id": "cnt_75cb923ed5286ff9938ab952c366",
+   "url": "https://www.tiktok.com/@80.resells/video/7715516994585414934",
+   "platform": "tiktok",
+   "platformId": "7715516994585414934",
+   "creatorHandle": "80.resells",
+   "creatorName": "RESELLS80",
+   "views": 118600,
+   "publishedAt": "2026-12-04T18:26:33.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7715516994585414934/thumbnail.webp",
+   "caption": "Don’t fall for the facade, Dubai does NOT mean they’re rich!",
+   "speakerType": "visitor"
+  },
   {
    "id": "cnt_8b4bf2d72896267af1d302d91d08",
    "url": "https://www.tiktok.com/@mellyx413/video/7607443316958940429",
@@ -381,19 +394,6 @@
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7694982760863190294/thumbnail.webp",
    "caption": "Get unready with me + my Dubai apartment tour 🏙️✨ I finally made it! Come in with me on my first day, have a little nosy around the first apartment I’m staying in during my month in Dubai, gurwm , or",
    "speakerType": "visitor"
-  },
-  {
-   "id": "cnt_fc589d9fc5cd4ab92a7558f3b06c",
-   "url": "https://www.tiktok.com/@yasminesays/video/7681226929680207124",
-   "platform": "tiktok",
-   "platformId": "7681226929680207124",
-   "creatorHandle": "yasminesays",
-   "creatorName": "Yasmine Shaban",
-   "views": 43300,
-   "publishedAt": "2026-09-03T08:43:36.000Z",
-   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7681226929680207124/thumbnail.webp",
-   "caption": "If you’ve just moved to Dubai, this is for you: 👙 La Dolce Vita, @thesecretsocietyapp, The Insidr 🍽️ + 🚕 @Careem UAE  💅🏼 @casahabibti  🏋🏽‍♀️ 1Rebel DIFC 🧘🏽‍♀️ ClassPass, @The Reformery Pilate",
-   "speakerType": "resident"
   },
   {
    "id": "cnt_de4a8c73c1932ba57442d5d73b35",
@@ -422,5 +422,5 @@
    "speakerType": "resident"
   }
  ],
- "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7607443316958940429/thumbnail.webp"
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7715516994585414934/thumbnail.webp"
 }

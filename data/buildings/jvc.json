@@ -8,9 +8,9 @@
   "gym",
   "parking_resident"
  ],
- "videoCount": 4,
- "latestVideoDate": "2026-12-04T18:26:33.000Z",
- "lowData": true,
+ "videoCount": 6,
+ "latestVideoDate": "2026-12-08T14:30:58.000Z",
+ "lowData": false,
  "tags": [
   {
    "tagId": "parking_resident",
@@ -55,8 +55,8 @@
      "tagId": "traffic",
      "sentiment": "problem",
      "evidenceType": "said",
-     "quote": "During rush hour it gets unbelievable",
-     "confidence": 0.95,
+     "quote": "The biggest issue is the traffic. During rush hour it gets unbelievable.",
+     "confidence": 1,
      "videoId": "cnt_6935cf766df3fc9b69736887a55f"
     }
    ]
@@ -93,19 +93,27 @@
   },
   {
    "tagId": "construction",
-   "state": "once",
-   "videoCount": 1,
+   "state": "watch",
+   "videoCount": 2,
    "goodCount": 0,
-   "problemCount": 1,
+   "problemCount": 2,
    "latestDate": "2026-10-21T13:40:16.000Z",
-   "summaryLine": "1 video reports a problem",
+   "summaryLine": "2 of 2 videos report a problem",
    "evidence": [
     {
      "tagId": "construction",
      "sentiment": "problem",
      "evidenceType": "said",
-     "quote": "it's so full of construction. Literally everywhere you look",
-     "confidence": 0.95,
+     "quote": "I’ve lived in JVC also so I’m talking from experience",
+     "confidence": 0.8,
+     "videoId": "cnt_85b3063364a556f8e6836bf64d64"
+    },
+    {
+     "tagId": "construction",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "it's so full of construction. Literally everywhere you look at it.",
+     "confidence": 1,
      "videoId": "cnt_6935cf766df3fc9b69736887a55f"
     }
    ]
@@ -152,13 +160,22 @@
   },
   {
    "tagId": "maintenance",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-12-08T14:30:58.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "maintenance",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "hear everyone living together. Full jolly be coming.",
+     "confidence": 0.6,
+     "videoId": "cnt_1495c92ad8bcb3a696468e3a1681"
+    }
+   ]
   },
   {
    "tagId": "pool",
@@ -172,8 +189,8 @@
     {
      "tagId": "pool",
      "sentiment": "good",
-     "evidenceType": "seen",
-     "quote": "We have a pool",
+     "evidenceType": "said",
+     "quote": "We have a pool.",
      "confidence": 0.9,
      "videoId": "cnt_0e4e0323562b38f8c6770d8820bc"
     }
@@ -192,7 +209,7 @@
      "tagId": "gym",
      "sentiment": "good",
      "evidenceType": "seen",
-     "quote": "The gym literally has everything you need",
+     "quote": "this is the gym literally has everything you need",
      "confidence": 0.9,
      "videoId": "cnt_0e4e0323562b38f8c6770d8820bc"
     },
@@ -200,8 +217,8 @@
      "tagId": "gym",
      "sentiment": "good",
      "evidenceType": "said",
-     "quote": "Reformary Pilates Studios in JVC",
-     "confidence": 0.8,
+     "quote": "my personal favorite right now is the Reformary Pilates Studios in JVC",
+     "confidence": 0.9,
      "videoId": "cnt_fc589d9fc5cd4ab92a7558f3b06c"
     }
    ]
@@ -318,44 +335,48 @@
   },
   {
    "tagId": "view",
-   "state": "once",
-   "videoCount": 1,
+   "state": "none",
+   "videoCount": 0,
    "goodCount": 0,
-   "problemCount": 1,
-   "latestDate": "2026-12-04T18:26:33.000Z",
-   "summaryLine": "1 video reports a problem",
-   "evidence": [
-    {
-     "tagId": "view",
-     "sentiment": "problem",
-     "evidenceType": "said",
-     "quote": "they don't show you the Burge View",
-     "confidence": 0.8,
-     "videoId": "cnt_75cb923ed5286ff9938ab952c366"
-    }
-   ]
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
   },
   {
    "tagId": "shops",
    "state": "once",
    "videoCount": 1,
-   "goodCount": 0,
-   "problemCount": 1,
-   "latestDate": "2026-10-21T13:40:16.000Z",
-   "summaryLine": "1 video reports a problem",
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-10-02T10:04:26.000Z",
+   "summaryLine": "1 video reports it positively",
    "evidence": [
     {
      "tagId": "shops",
-     "sentiment": "problem",
+     "sentiment": "good",
      "evidenceType": "said",
-     "quote": "there's almost none",
-     "confidence": 0.8,
-     "videoId": "cnt_6935cf766df3fc9b69736887a55f"
+     "quote": "I just use Circle More and The Five as a reference",
+     "confidence": 0.9,
+     "videoId": "cnt_529c7f421ba99516843abd5393da"
     }
    ]
   }
  ],
  "videos": [
+  {
+   "id": "cnt_1495c92ad8bcb3a696468e3a1681",
+   "url": "https://www.instagram.com/reel/DgsNTCVNJWD/",
+   "platform": "instagram",
+   "platformId": "DgsNTCVNJWD",
+   "creatorHandle": "saheerhejmadi",
+   "creatorName": "Saheer Hejmadi",
+   "views": 219064,
+   "publishedAt": "2026-12-08T14:30:58.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgsNTCVNJWD/thumbnail.webp",
+   "caption": "different area different accents😂💀\n\nWhich area do you live in Dubai🇦🇪?",
+   "speakerType": "resident"
+  },
   {
    "id": "cnt_0e4e0323562b38f8c6770d8820bc",
    "url": "https://www.tiktok.com/@karam.sahyouni/video/7652331385339874581",
@@ -370,16 +391,16 @@
    "speakerType": "resident"
   },
   {
-   "id": "cnt_75cb923ed5286ff9938ab952c366",
-   "url": "https://www.tiktok.com/@80.resells/video/7715516994585414934",
-   "platform": "tiktok",
-   "platformId": "7715516994585414934",
-   "creatorHandle": "80.resells",
-   "creatorName": "RESELLS80",
-   "views": 118600,
-   "publishedAt": "2026-12-04T18:26:33.000Z",
-   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7715516994585414934/thumbnail.webp",
-   "caption": "Don’t fall for the facade, Dubai does NOT mean they’re rich!",
+   "id": "cnt_529c7f421ba99516843abd5393da",
+   "url": "https://www.instagram.com/reel/Dd_OMsbFXF8/",
+   "platform": "instagram",
+   "platformId": "Dd_OMsbFXF8",
+   "creatorHandle": "lovindubai",
+   "creatorName": "Lovin Dubai | لوڤن دبي",
+   "views": 74868,
+   "publishedAt": "2026-10-02T10:04:26.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/Dd_OMsbFXF8/thumbnail.webp",
+   "caption": "Apparently “near Circle Mall” isn’t a district 🤷🏻‍♀️⁠\n⁠\nvia: @thehannahgeorge⁠\n⁠\n#lovindubai",
    "speakerType": "resident"
   },
   {
@@ -396,6 +417,19 @@
    "speakerType": "resident"
   },
   {
+   "id": "cnt_85b3063364a556f8e6836bf64d64",
+   "url": "https://www.tiktok.com/@dxb_hun/video/7608436245248806165",
+   "platform": "tiktok",
+   "platformId": "7608436245248806165",
+   "creatorHandle": "dxb_hun",
+   "creatorName": "Coral Stevens",
+   "views": 40300,
+   "publishedAt": "2026-02-19T04:58:42.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7608436245248806165/thumbnail.webp",
+   "caption": "This started at 6am by the way 😭🫠  Live in a high rise they said, you won’t hear construction noise they said.  And unfortunately the whole outer layer of JVT is just one massive building site with ",
+   "speakerType": "resident"
+  },
+  {
    "id": "cnt_6935cf766df3fc9b69736887a55f",
    "url": "https://www.tiktok.com/@elena.corsiglia/video/7699115478110801184",
    "platform": "tiktok",
@@ -409,5 +443,5 @@
    "speakerType": "resident"
   }
  ],
- "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7652331385339874581/thumbnail.webp"
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgsNTCVNJWD/thumbnail.webp"
 }

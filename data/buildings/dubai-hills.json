@@ -8,8 +8,8 @@
   "pool",
   "gym"
  ],
- "videoCount": 2,
- "latestVideoDate": "2026-04-08T15:41:32.000Z",
+ "videoCount": 3,
+ "latestVideoDate": "2026-08-07T13:35:39.000Z",
  "lowData": true,
  "tags": [
   {
@@ -173,13 +173,22 @@
   },
   {
    "tagId": "sports",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-08-07T13:35:39.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "sports",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "I live in Dubai Hills and before I had to use my",
+     "confidence": 0.9,
+     "videoId": "cnt_d018e28fbef4ba7812d7584b464e"
+    }
+   ]
   },
   {
    "tagId": "kids_area",
@@ -321,6 +330,19 @@
  ],
  "videos": [
   {
+   "id": "cnt_d018e28fbef4ba7812d7584b464e",
+   "url": "https://www.instagram.com/reel/DbvaFARIedy/",
+   "platform": "instagram",
+   "platformId": "DbvaFARIedy",
+   "creatorHandle": "rta_dubai",
+   "creatorName": "هيئة الطرق والمواصلات، دبي",
+   "views": 194808,
+   "publishedAt": "2026-08-07T13:35:39.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DbvaFARIedy/thumbnail.webp",
+   "caption": ".\nكيف غيّر الجسر الجديد تجربة التنقّل بالدراجة الهوائية؟ 🚴🏽‍♂️\n\nاستمعوا إلى تجارب بعض مستخدمي الجسر الجديد الذي افتتحته #هيئة_الطرق_و_المواصلات على شارع الشيخ زايد، وكيف أسهم في جعل رحلاتهم أكثر سهو",
+   "speakerType": "resident"
+  },
+  {
    "id": "cnt_c056f30dcdb003504b100e6e7538",
    "url": "https://www.tiktok.com/@florindalopesp/video/7626414023583599894",
    "platform": "tiktok",
@@ -347,5 +369,5 @@
    "speakerType": "resident"
   }
  ],
- "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7626414023583599894/thumbnail.webp"
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DbvaFARIedy/thumbnail.webp"
 }

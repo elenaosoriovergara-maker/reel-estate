@@ -8,9 +8,9 @@
   "pool",
   "gym"
  ],
- "videoCount": 4,
+ "videoCount": 6,
  "latestVideoDate": "2026-12-08T14:30:58.000Z",
- "lowData": true,
+ "lowData": false,
  "tags": [
   {
    "tagId": "parking_resident",
@@ -145,7 +145,7 @@
      "tagId": "maintenance",
      "sentiment": "problem",
      "evidenceType": "said",
-     "quote": "I was in the villa for seven years",
+     "quote": "A lot of maintenance over a house",
      "confidence": 0.9,
      "videoId": "cnt_53fe1b6f0870c71e5d9d88c818a5"
     }
@@ -163,22 +163,13 @@
   },
   {
    "tagId": "gym",
-   "state": "once",
-   "videoCount": 1,
-   "goodCount": 1,
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
    "problemCount": 0,
-   "latestDate": "2026-03-03T16:02:55.000Z",
-   "summaryLine": "1 video reports it positively",
-   "evidence": [
-    {
-     "tagId": "gym",
-     "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "still going to the gym every day",
-     "confidence": 0.9,
-     "videoId": "cnt_f8dcbd25904062455e45033f3b89"
-    }
-   ]
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
   },
   {
    "tagId": "sports",
@@ -222,22 +213,13 @@
   },
   {
    "tagId": "delivery",
-   "state": "once",
-   "videoCount": 1,
-   "goodCount": 1,
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
    "problemCount": 0,
-   "latestDate": "2026-03-03T16:02:55.000Z",
-   "summaryLine": "1 video reports it positively",
-   "evidence": [
-    {
-     "tagId": "delivery",
-     "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "had food delivered to my door",
-     "confidence": 0.9,
-     "videoId": "cnt_f8dcbd25904062455e45033f3b89"
-    }
-   ]
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
   },
   {
    "tagId": "pets",
@@ -293,17 +275,17 @@
    "tagId": "security",
    "state": "once",
    "videoCount": 1,
-   "goodCount": 0,
-   "problemCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
    "latestDate": "2026-03-03T16:02:55.000Z",
-   "summaryLine": "1 video reports a problem",
+   "summaryLine": "1 video reports it positively",
    "evidence": [
     {
      "tagId": "security",
-     "sentiment": "problem",
+     "sentiment": "good",
      "evidenceType": "said",
-     "quote": "there's been a few bangs",
-     "confidence": 0.8,
+     "quote": "it is less safe being in the air than the palm",
+     "confidence": 0.9,
      "videoId": "cnt_f8dcbd25904062455e45033f3b89"
     }
    ]
@@ -311,39 +293,56 @@
   {
    "tagId": "view",
    "state": "good",
-   "videoCount": 2,
-   "goodCount": 2,
+   "videoCount": 3,
+   "goodCount": 3,
    "problemCount": 0,
-   "latestDate": "2026-12-08T14:30:58.000Z",
-   "summaryLine": "2 of 2 videos report it positively",
+   "latestDate": "2026-10-28T12:33:41.000Z",
+   "summaryLine": "3 of 3 videos report it positively",
    "evidence": [
     {
      "tagId": "view",
      "sentiment": "good",
      "evidenceType": "said",
-     "quote": "when I get money, I go to Palm Jumeirah",
-     "confidence": 0.8,
-     "videoId": "cnt_1495c92ad8bcb3a696468e3a1681"
+     "quote": "This isn’t just a view",
+     "confidence": 0.9,
+     "videoId": "cnt_2b415a293d56e56da5f765fbd9be"
     },
     {
      "tagId": "view",
      "sentiment": "good",
      "evidenceType": "said",
-     "quote": "This isn’t just a view, it’s a full-on personality trait",
+     "quote": "take you to the Palm to see the Atlantis",
+     "confidence": 0.8,
+     "videoId": "cnt_d8292183b7ba607e8a4c91cb0b45"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "we're in the Palm, Palm Jumeirah",
      "confidence": 0.9,
-     "videoId": "cnt_2b415a293d56e56da5f765fbd9be"
+     "videoId": "cnt_21f300799c1915ad6e5830431c07"
     }
    ]
   },
   {
    "tagId": "shops",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-12-08T14:30:58.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "when I get money, I go to Palm Jumeirah",
+     "confidence": 0.6,
+     "videoId": "cnt_1495c92ad8bcb3a696468e3a1681"
+    }
+   ]
   }
  ],
  "videos": [
@@ -358,7 +357,7 @@
    "publishedAt": "2026-12-08T14:30:58.000Z",
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgsNTCVNJWD/thumbnail.webp",
    "caption": "different area different accents😂💀\n\nWhich area do you live in Dubai🇦🇪?",
-   "speakerType": "visitor"
+   "speakerType": "resident"
   },
   {
    "id": "cnt_53fe1b6f0870c71e5d9d88c818a5",
@@ -384,7 +383,7 @@
    "publishedAt": "2026-03-24T15:54:47.000Z",
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DWRdyBQDFxD/thumbnail.webp",
    "caption": "Living in a literal simulation where the horizon hits different from a $100M villa. This isn’t just a view, it’s a full-on personality trait at this point. \n\nThe Palm Jumeirah really out here proving ",
-   "speakerType": "visitor"
+   "speakerType": "resident"
   },
   {
    "id": "cnt_f8dcbd25904062455e45033f3b89",
@@ -397,6 +396,32 @@
    "publishedAt": "2026-03-03T16:02:55.000Z",
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7613060455631785237/thumbnail.webp",
    "caption": "A few bangs = security  #dubai #dxb #uae #missile ",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_d8292183b7ba607e8a4c91cb0b45",
+   "url": "https://www.tiktok.com/@groundedinlondon/video/7701695902565534998",
+   "platform": "tiktok",
+   "platformId": "7701695902565534998",
+   "creatorHandle": "groundedinlondon",
+   "creatorName": "Emma | Travel & life in Dubai",
+   "views": 41200,
+   "publishedAt": "2026-10-28T12:33:41.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7701695902565534998/thumbnail.webp",
+   "caption": "🇦🇪 5 things I always do when visitors come to Dubai 🌴 🏙️ Burj Khalifa fountain show followed by dinner at Time Out Market, where you can grab food from different stalls and watch the fountains fro",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_21f300799c1915ad6e5830431c07",
+   "url": "https://www.instagram.com/reel/Dej_XN5Afsy/",
+   "platform": "instagram",
+   "platformId": "Dej_XN5Afsy",
+   "creatorHandle": "samuelleeds",
+   "creatorName": "Samuel Leeds",
+   "views": 37006,
+   "publishedAt": "2026-10-16T16:44:41.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/Dej_XN5Afsy/thumbnail.webp",
+   "caption": "This is a tour of where I live in Dubai 📍\n\n#thepalm #palmjumeriah #dubai",
    "speakerType": "resident"
   }
  ],

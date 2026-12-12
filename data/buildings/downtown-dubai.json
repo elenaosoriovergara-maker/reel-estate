@@ -8,8 +8,8 @@
   "metro",
   "pool"
  ],
- "videoCount": 2,
- "latestVideoDate": "2026-10-22T08:00:07.000Z",
+ "videoCount": 4,
+ "latestVideoDate": "2026-11-23T18:02:52.000Z",
  "lowData": true,
  "tags": [
   {
@@ -253,13 +253,22 @@
   },
   {
    "tagId": "bills",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-11-23T07:01:50.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "bills",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "service charges on this property is around eight",
+     "confidence": 0.8,
+     "videoId": "cnt_999b4771cb09fcfc98b9f248af9c"
+    }
+   ]
   },
   {
    "tagId": "crowding",
@@ -283,12 +292,12 @@
   },
   {
    "tagId": "view",
-   "state": "once",
-   "videoCount": 1,
-   "goodCount": 1,
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
    "problemCount": 0,
-   "latestDate": "2026-10-13T08:00:06.000Z",
-   "summaryLine": "1 video reports it positively",
+   "latestDate": "2026-11-23T18:02:52.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
    "evidence": [
     {
      "tagId": "view",
@@ -297,6 +306,14 @@
      "quote": "I have a view opposite the tallest building in the world",
      "confidence": 1,
      "videoId": "cnt_f1ee54579213716712c77dc92d93"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "this view NEVER gets old",
+     "confidence": 0.9,
+     "videoId": "cnt_1537861ab068873ba1534f0ba550"
     }
    ]
   },
@@ -346,6 +363,32 @@
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DeygUVXB3IP/thumbnail.webp",
    "caption": "#InYourNeighborhood Why Pamala Serena prefers apartment living in Downtown Dubai!\n\nAfter living in a Palm Jumeirah villa for seven years, Pamala opens up about her move to Downtown Dubai and why she l",
    "speakerType": "resident"
+  },
+  {
+   "id": "cnt_999b4771cb09fcfc98b9f248af9c",
+   "url": "https://www.tiktok.com/@realtoronaharley/video/7711258574801915156",
+   "platform": "tiktok",
+   "platformId": "7711258574801915156",
+   "creatorHandle": "realtoronaharley",
+   "creatorName": "RealtoronaHarley",
+   "views": 29000,
+   "publishedAt": "2026-11-23T07:01:50.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7711258574801915156/thumbnail.webp",
+   "caption": "I asked Claude AI what would happen if the rent on all the properties I own in Dubai dropped by 50%. Watch till the end! (dubai, rent, dubai real estate, property, ai )",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_1537861ab068873ba1534f0ba550",
+   "url": "https://www.instagram.com/reel/DgF-lchIGeA/",
+   "platform": "instagram",
+   "platformId": "DgF-lchIGeA",
+   "creatorHandle": "dubaidailydeals",
+   "creatorName": "Dubai Daily Deals",
+   "views": 28431,
+   "publishedAt": "2026-11-23T18:02:52.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgF-lchIGeA/thumbnail.webp",
+   "caption": "🇦🇪 THE BEST PLACES TO WATCH THE BURJ KHALIFA LIGHT UP & DUBAI FOUNTAIN SHOWS! \n\nNo matter how long you’ve lived in Dubai, this view NEVER gets old! \n\nOne of our absolute favourite things to do in Du",
+   "speakerType": "visitor"
   }
  ],
  "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DebVHN0h3g8/thumbnail.webp"

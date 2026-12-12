@@ -8,8 +8,8 @@
   "gym",
   "parking_resident"
  ],
- "videoCount": 6,
- "latestVideoDate": "2026-10-27T04:24:40.000Z",
+ "videoCount": 7,
+ "latestVideoDate": "2026-11-02T11:18:03.000Z",
  "lowData": false,
  "tags": [
   {
@@ -93,22 +93,13 @@
   },
   {
    "tagId": "construction",
-   "state": "once",
-   "videoCount": 1,
-   "goodCount": 1,
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
    "problemCount": 0,
-   "latestDate": "2026-03-05T16:48:24.000Z",
-   "summaryLine": "1 video reports it positively",
-   "evidence": [
-    {
-     "tagId": "construction",
-     "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "No concerns about the architecture or the construction.",
-     "confidence": 0.9,
-     "videoId": "cnt_764b8470da17f357d41a5eb3ee48"
-    }
-   ]
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
   },
   {
    "tagId": "leaks",
@@ -161,22 +152,13 @@
   },
   {
    "tagId": "maintenance",
-   "state": "once",
-   "videoCount": 1,
-   "goodCount": 1,
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
    "problemCount": 0,
-   "latestDate": "2026-09-04T15:23:07.000Z",
-   "summaryLine": "1 video reports it positively",
-   "evidence": [
-    {
-     "tagId": "maintenance",
-     "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "all of these are all storage space",
-     "confidence": 0.7,
-     "videoId": "cnt_b6e966445b5acf36d759da43fcb7"
-    }
-   ]
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
   },
   {
    "tagId": "pool",
@@ -191,7 +173,7 @@
      "tagId": "pool",
      "sentiment": "good",
      "evidenceType": "said",
-     "quote": "access to the world's tallest sky pool",
+     "quote": "world's tallest infinity pool",
      "confidence": 0.9,
      "videoId": "cnt_764b8470da17f357d41a5eb3ee48"
     }
@@ -320,18 +302,26 @@
   {
    "tagId": "view",
    "state": "good",
-   "videoCount": 4,
-   "goodCount": 4,
+   "videoCount": 6,
+   "goodCount": 6,
    "problemCount": 0,
    "latestDate": "2026-10-27T04:24:40.000Z",
-   "summaryLine": "4 of 4 videos report it positively",
+   "summaryLine": "6 of 6 videos report it positively",
    "evidence": [
     {
      "tagId": "view",
      "sentiment": "good",
      "evidenceType": "said",
-     "quote": "admiring all the views",
+     "quote": "will you look at that view Dubai is so futuristic",
      "confidence": 0.9,
+     "videoId": "cnt_7ed3f8fe2253ac5a7877398aaf4c"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "admiring all the views",
+     "confidence": 0.8,
      "videoId": "cnt_5675c6c6a0b42911917670054f33"
     },
     {
@@ -357,21 +347,59 @@
      "quote": "The views from our Airbnb are just insane.",
      "confidence": 0.95,
      "videoId": "cnt_2408c6d700deacfe84643b7ca6b1"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "The views are incredible.",
+     "confidence": 0.95,
+     "videoId": "cnt_764b8470da17f357d41a5eb3ee48"
     }
    ]
   },
   {
    "tagId": "shops",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-11-02T11:18:03.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "loads of nice food places",
+     "confidence": 0.8,
+     "videoId": "cnt_5675c6c6a0b42911917670054f33"
+    },
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "beautiful wellness spot",
+     "confidence": 0.8,
+     "videoId": "cnt_5fdb6193f53630e8a6b93f92e3a5"
+    }
+   ]
   }
  ],
  "videos": [
+  {
+   "id": "cnt_7ed3f8fe2253ac5a7877398aaf4c",
+   "url": "https://www.tiktok.com/@akoko_val/video/7657951975681658120",
+   "platform": "tiktok",
+   "platformId": "7657951975681658120",
+   "creatorHandle": "akoko_val",
+   "creatorName": "AKOKO_VAL✨",
+   "views": 958600,
+   "publishedAt": "2026-07-02T15:24:56.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7657951975681658120/thumbnail.webp",
+   "caption": "Dubai Day 5 🇦🇪 | Dubai Marina, Luxury Yachts & Family Time Today we explored Dubai Marina, admired the beautiful yachts, enjoyed the views, and spent another unforgettable day together as a family. ",
+   "speakerType": "visitor"
+  },
   {
    "id": "cnt_5675c6c6a0b42911917670054f33",
    "url": "https://www.tiktok.com/@emmarobertts_/video/7611256367868923158",
@@ -386,17 +414,17 @@
    "speakerType": "resident"
   },
   {
-   "id": "cnt_b6e966445b5acf36d759da43fcb7",
-   "url": "https://www.tiktok.com/@sofiaslez/video/7681700973013634312",
-   "platform": "tiktok",
-   "platformId": "7681700973013634312",
-   "creatorHandle": "sofiaslez",
-   "creatorName": "sofia • sofiaslez",
-   "views": 54500,
-   "publishedAt": "2026-09-04T15:23:07.000Z",
-   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7681700973013634312/thumbnail.webp",
-   "caption": "My full studio apartment tour in Dubai Marina 🤍 I love it sm, especially for the price 💸 #dubaiapartments #dubai #apartmenttour #studioapartment ",
-   "speakerType": "resident"
+   "id": "cnt_5fdb6193f53630e8a6b93f92e3a5",
+   "url": "https://www.instagram.com/reel/DfPK_d-MYGk/",
+   "platform": "instagram",
+   "platformId": "DfPK_d-MYGk",
+   "creatorHandle": "tatiana.mme",
+   "creatorName": "Tatiana",
+   "views": 251940,
+   "publishedAt": "2026-11-02T11:18:03.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfPK_d-MYGk/thumbnail.webp",
+   "caption": "Always been a big fan of yoga, but sharing it with wonderful girlfriends makes it even more special! \n\nWe had such a beautiful afternoon at Samsara Yoga Studio @samsaradxb in Dubai Marina, filled with",
+   "speakerType": "visitor"
   },
   {
    "id": "cnt_26df70b9651111a619a5e1306ef2",
@@ -448,8 +476,8 @@
    "publishedAt": "2026-03-05T16:48:24.000Z",
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7613814364809760022/thumbnail.webp",
    "caption": "Some 377 metres tall, Ciel Dubai is the world's tallest hotel. It features 1,004 rooms and suites alongside the world's tallest infinity pool and a rooftop bar with 360-degree views of the city.  This",
-   "speakerType": "resident"
+   "speakerType": "visitor"
   }
  ],
- "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7611256367868923158/thumbnail.webp"
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7657951975681658120/thumbnail.webp"
 }

@@ -24,7 +24,7 @@ export async function GET(req: Request) {
         }
         const b = await runPipeline(
           { slug, name: q.replace(/\b\w/g, (c) => c.toUpperCase()), area: "Dubai", kind: "building", aliases: [q.toLowerCase()], listingSays: ["pool", "gym", "parking_resident"] },
-          { candidates: 40, detailed: 10 },
+          { candidates: 40, detailed: 8 },
           (p) => send({ type: "progress", ...p }),
         );
         try { await saveBuilding(b); } catch {}
