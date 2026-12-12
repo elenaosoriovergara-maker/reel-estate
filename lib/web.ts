@@ -32,6 +32,7 @@ interface SearchResult {
   url?: string;
   title?: string;
   markdown?: string;
+  description?: string;
 }
 
 interface FirecrawlResponse {
@@ -39,7 +40,16 @@ interface FirecrawlResponse {
   data?: { web?: SearchResult[] };
 }
 
-async function cachedSearch(query: string): Promise<FirecrawlResponse> {
+const DISCUSSION_HOSTS = [
+  "reddit.com",
+  "quora.com",
+  "expatwoman.com",
+  "dubaiforums.com",
+  "expat.com",
+  "internations.org",
+];
+
+async function cachedSearch(query: string, cacheOnly: boolean): Promise<FirecrawlResponse> {
   const body = {
     query,
     sources: [{ type: "web" }],
@@ -48,11 +58,18 @@ async function cachedSearch(query: string): Promise<FirecrawlResponse> {
   };
   const hash = createHash("sha1").update(JSON.stringify(body)).digest("hex").slice(0, 16);
   const filename = `${hash}.json`;
-  const cacheDirs = RUNTIME_CACHE === BUNDLED_CACHE ? [BUNDLED_CACHE] : [BUNDLED_CACHE, RUNTIME_CACHE];
+  const cacheDirs = cacheOnly || RUNTIME_CACHE === BUNDLED_CACHE
+    ? [BUNDLED_CACHE]
+    : [BUNDLED_CACHE, RUNTIME_CACHE];
   for (const dir of cacheDirs) {
     try {
       return JSON.parse(await fs.readFile(path.join(dir, filename), "utf8")) as FirecrawlResponse;
-    } catch {}
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+  }
+  if (cacheOnly) {
+    throw new Error(`Missing bundled Firecrawl cache for query: ${query}`);
   }
 
   const response = await fetch(ENDPOINT, {
@@ -77,19 +94,31 @@ function excludedHost(host: string) {
   );
 }
 
-export async function searchWeb(place: string): Promise<WebPost[]> {
-  if (!process.env.FIRECRAWL_API_KEY || !process.env.GEMINI_API_KEY) return [];
+function discussionHost(host: string) {
+  return DISCUSSION_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`)) ||
+    host.includes("forum");
+}
+
+export async function searchWeb(
+  place: string,
+  options: { cacheOnly?: boolean } = {},
+): Promise<WebPost[]> {
+  const cacheOnly = options.cacheOnly === true;
+  if (!process.env.GEMINI_API_KEY || (!cacheOnly && !process.env.FIRECRAWL_API_KEY)) {
+    if (cacheOnly) throw new Error("GEMINI_API_KEY is required to process cached web results");
+    return [];
+  }
   try {
     const queries = [
       `"${place}" Dubai living reddit`,
       `"${place}" Dubai residents review apartment pros cons`,
     ];
-    const responses = await Promise.all(queries.map(cachedSearch));
+    const responses = await Promise.all(queries.map((query) => cachedSearch(query, cacheOnly)));
     const seen = new Set<string>();
-    const pages: { url: string; title: string; markdown: string }[] = [];
+    const pages: { url: string; title: string; text: string; snippet?: boolean }[] = [];
     for (const response of responses) {
       for (const result of response.data?.web ?? []) {
-        if (!result.url || !result.markdown) continue;
+        if (!result.url) continue;
         let url: URL;
         try {
           url = new URL(result.url);
@@ -98,12 +127,18 @@ export async function searchWeb(place: string): Promise<WebPost[]> {
         }
         const hostname = url.hostname.toLowerCase();
         if (excludedHost(hostname) || seen.has(result.url)) continue;
+        const markdown = result.markdown?.trim();
+        const description = result.description?.trim();
+        const text = markdown || (discussionHost(hostname) ? description ?? "" : "");
+        if (!text) continue;
+        const snippet = !markdown;
         seen.add(result.url);
-        pages.push({ url: result.url, title: result.title ?? hostname, markdown: result.markdown });
+        pages.push({ url: result.url, title: result.title ?? hostname, text, snippet });
       }
     }
     return await extractWebPosts(place, pages);
-  } catch {
+  } catch (error) {
+    if (cacheOnly) throw error;
     return [];
   }
 }

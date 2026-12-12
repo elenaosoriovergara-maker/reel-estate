@@ -13,6 +13,7 @@ export interface WebPost {
   quote: string;
   tagIds: TagId[];
   sentiment: "good" | "problem" | "neutral";
+  fromSnippet?: boolean;
 }
 
 export interface Video {

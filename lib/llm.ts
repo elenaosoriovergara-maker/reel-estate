@@ -127,17 +127,17 @@ ${items.map(block).join("\n\n")}`;
 
 export async function extractWebPosts(
   place: string,
-  pages: { url: string; title: string; markdown: string }[],
+  pages: { url: string; title: string; text: string; snippet?: boolean }[],
 ): Promise<WebPost[]> {
   if (!pages.length) return [];
   const prompt = `Review public web pages about "${place}" in Dubai for a renter-facing app.
 For each page return its URL, whether it is relevant, its publication date as YYYY-MM-DD or null, and up to two posts.
-Mark a page relevant only when its markdown contains a clearly firsthand account by a resident or tenant of ${place}, Dubai. The author's own experience must be explicit in the markdown, or the page must clearly identify the text as a resident review. Do not infer residency from the page title, location mention, or generic statements about residents.
+Mark a page relevant only when its text contains a clearly firsthand account by a resident or tenant of ${place}, Dubai. The author's own experience must be explicit in the page text, or the page must clearly identify the text as a resident review. Do not infer residency from the page title, location mention, or generic statements about residents.
 Exclude real-estate agents, brokers, SEO/community guides, property blogs, listings, developer marketing, hotels and tourism, generic pros-and-cons summaries, questions that do not describe the author's own experience, and pages where ${place} is not the Dubai location.
 Each post must contain a verbatim quote of 12 words or fewer from that page, with no unit or door numbers and no full names; one of these tag IDs only: ${TAGS.map((tag) => tag.id).join(", ")}; and sentiment good, problem, or neutral.
 Only quote the resident's own words, never generalized guide statements. Use an empty posts array for irrelevant pages. Return one result per input URL in the same order.
 
-${pages.map((page) => `### PAGE ${page.url}\nTitle: ${page.title}\nMarkdown:\n${page.markdown.slice(0, 6000)}`).join("\n\n")}`;
+${pages.map((page) => `### PAGE ${page.url}\nTitle: ${page.title}\nText${page.snippet ? " (search snippet, an excerpt of a user post)" : " (markdown)"}:\n${page.text.slice(0, 6000)}`).join("\n\n")}`;
   const out = await gemini<{
     pages: {
       url: string;
@@ -197,11 +197,11 @@ ${pages.map((page) => `### PAGE ${page.url}\nTitle: ${page.title}\nMarkdown:\n${
     for (const item of result.posts.slice(0, 2)) {
       const quote = item.quote.trim();
       const normalizedQuote = quote.replace(/\s+/g, " ").trim().toLowerCase();
-      const normalizedMarkdown = page.markdown.replace(/\s+/g, " ").trim().toLowerCase();
-      if (!quote || quote.split(/\s+/).length > 12 || !normalizedMarkdown.includes(normalizedQuote)) continue;
+      const normalizedText = page.text.replace(/\s+/g, " ").trim().toLowerCase();
+      if (!quote || quote.split(/\s+/).length > 12 || !normalizedText.includes(normalizedQuote)) continue;
       const tagIds = item.tagIds.filter((id): id is TagId => validTags.has(id));
       const sentiment = ["good", "problem", "neutral"].includes(item.sentiment) ? item.sentiment : "neutral";
-      posts.push({ url: page.url, site, title: page.title, date, quote, tagIds, sentiment });
+      posts.push({ url: page.url, site, title: page.title, date, quote, tagIds, sentiment, fromSnippet: page.snippet || undefined });
       if (posts.length >= 8) return posts;
     }
   }

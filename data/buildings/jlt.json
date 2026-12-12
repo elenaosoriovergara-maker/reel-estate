@@ -491,5 +491,30 @@
   }
  ],
  "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfHT-UgIQv1/thumbnail.webp",
- "webPosts": []
+ "webPosts": [
+  {
+   "url": "https://www.reddit.com/r/dubai/comments/1wn9467/moving_to_dubai_working_in_jlt_best_areas_to_rent/",
+   "site": "reddit.com",
+   "title": "Moving to Dubai, working in JLT. Best areas to rent without a car? Dog- ...",
+   "date": null,
+   "quote": "I currently live in JLT and honestly I love it.",
+   "tagIds": [
+    "metro"
+   ],
+   "sentiment": "good",
+   "fromSnippet": true
+  },
+  {
+   "url": "https://www.reddit.com/r/DubaiCentral/comments/1u39aah/jlt_or_jbr/",
+   "site": "reddit.com",
+   "title": "JLT? or JBR ? : r/DubaiCentral",
+   "date": null,
+   "quote": "Im living in JLT, Yes! its peaceful, greenery and accessible",
+   "tagIds": [
+    "shops"
+   ],
+   "sentiment": "good",
+   "fromSnippet": true
+  }
+ ]
 }

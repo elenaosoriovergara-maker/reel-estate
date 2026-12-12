@@ -18,7 +18,9 @@ export function WebPosts({ posts }: { posts: WebPost[] }) {
         {posts.map((post, index) => (
           <article key={`${post.url}-${index}`} className={`rounded-[20px] border p-4 shadow-sm ${SENTIMENT_STYLES[post.sentiment]}`}>
             <blockquote className="text-sm leading-6">“{post.quote}”</blockquote>
-            <p className="mt-2 text-xs opacity-80">{post.site} · {post.date ?? "Date unavailable"}</p>
+            <p className="mt-2 text-xs opacity-80">
+              {post.site} · {post.date ?? "Date unavailable"}{post.fromSnippet ? " · search snippet" : ""}
+            </p>
             {post.tagIds.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {post.tagIds.map((tagId) => {

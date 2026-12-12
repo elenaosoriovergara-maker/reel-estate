@@ -349,5 +349,16 @@
   }
  ],
  "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7703571538913561863/thumbnail.webp",
- "webPosts": []
+ "webPosts": [
+  {
+   "url": "https://www.reddit.com/r/dubai/comments/1kuvhr2/want_to_move_out_of_al_barsha/",
+   "site": "reddit.com",
+   "title": "Want to move out of Al Barsha : r/dubai",
+   "date": null,
+   "quote": "Al Barsha one Im living in.",
+   "tagIds": [],
+   "sentiment": "neutral",
+   "fromSnippet": true
+  }
+ ]
 }

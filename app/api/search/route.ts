@@ -31,7 +31,8 @@ export async function GET(req: Request) {
           send({ type: "done", building: cached });
           return controller.close();
         }
-        const target = { slug, name: q.replace(/\b\w/g, (c) => c.toUpperCase()), area: "Dubai", kind: "building" as const, aliases: [lq], listingSays: ["pool", "gym", "parking_resident"] };
+        const displayName = /^[A-Za-z]{1,4}$/.test(q) ? q.toUpperCase() : q.replace(/\b\w/g, (c) => c.toUpperCase());
+        const target = { slug, name: displayName, area: "Dubai", kind: "building" as const, aliases: [lq], listingSays: ["pool", "gym", "parking_resident"] };
         const webPostsPromise = searchWeb(target.name);
         let b = await runPipeline(
           target,

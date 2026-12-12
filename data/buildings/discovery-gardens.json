@@ -295,5 +295,18 @@
  ],
  "videos": [],
  "coverThumbnail": null,
- "webPosts": []
+ "webPosts": [
+  {
+   "url": "https://www.reddit.com/r/dubai/comments/1lra3jc/moving_from_discovery_gardens_to_dubai_marina_for/",
+   "site": "reddit.com",
+   "title": "Moving from Discovery Gardens to Dubai Marina for an additional AED ...",
+   "date": null,
+   "quote": "My current rent is AED 43K for a chiller free apartment",
+   "tagIds": [
+    "chiller"
+   ],
+   "sentiment": "good",
+   "fromSnippet": true
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 {
  "slug": "live-jbr",
- "name": "Jbr",
+ "name": "JBR",
  "area": "Dubai",
  "kind": "building",
  "listingSays": [
@@ -385,5 +385,18 @@
   "unrelated": 43,
   "residentRetry": true
  },
- "webPosts": []
+ "webPosts": [
+  {
+   "url": "https://www.reddit.com/r/dubai/comments/1kb83rk/need_honest_opinion_about_living_in_jbr/",
+   "site": "reddit.com",
+   "title": "Need honest opinion about living in JBR : r/dubai",
+   "date": null,
+   "quote": "Been living in JBR for 10+ years, buildings are getting really old",
+   "tagIds": [
+    "maintenance"
+   ],
+   "sentiment": "problem",
+   "fromSnippet": true
+  }
+ ]
 }

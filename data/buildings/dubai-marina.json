@@ -480,5 +480,18 @@
   }
  ],
  "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7657951975681658120/thumbnail.webp",
- "webPosts": []
+ "webPosts": [
+  {
+   "url": "https://www.reddit.com/r/dubaimarina/comments/1lszvk1/thinking_of_living_in_dubai_marina_heres_my_take/",
+   "site": "reddit.com",
+   "title": "Thinking of Living in Dubai Marina? Here's My Take After 1+ Year ...",
+   "date": null,
+   "quote": "Everything is walkable — Marina Walk, gyms, cafes",
+   "tagIds": [
+    "shops"
+   ],
+   "sentiment": "good",
+   "fromSnippet": true
+  }
+ ]
 }
