@@ -41,7 +41,7 @@ export async function GET(req: Request) {
               name: info.name,
               area: info.area,
               kind: info.kind,
-              aliases: [...new Set([lq, ...info.aliases])],
+              aliases: [...new Set([lq, info.name.toLowerCase(), ...info.aliases])],
               listingSays: target.listingSays,
             };
           }
