@@ -32,6 +32,8 @@ export interface OrianeContent {
   likesCount: number | null;
   commentsCount: number | null;
   hashtags: string[] | null;
+  locationName?: string | null;
+  locationCity?: string | null;
   media: OrianeMedia[] | null;
 }
 

@@ -16,7 +16,12 @@ export interface Target {
 export type Progress = (msg: { stage: string; found?: number }) => void;
 
 function textOf(c: OrianeContent) {
-  return `${c.title ?? ""} ${c.caption ?? ""} ${c.media?.[0]?.transcript ?? ""}`.toLowerCase();
+  const m = c.media?.[0];
+  const os = m?.onScreenText;
+  return [c.title, c.caption, c.locationName, c.locationCity, m?.transcript, Array.isArray(os) ? os.join(" ") : os, ...(m?.tags ?? []), ...(c.hashtags ?? [])]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 }
 
 export function slugify(s: string) {
@@ -25,16 +30,36 @@ export function slugify(s: string) {
 
 const RES = ["my apartment", "my building", "i live", "we live", "living in", "moved to", "my rent", "tenant", "landlord", "pros and cons", "neighbourhood", "neighborhood", "apartment tour", "my flat", "my home", "the community", "live here", "lived in"];
 
-export async function runPipeline(t: Target, opts: { candidates: number; detailed: number; strict?: boolean }, progress: Progress = () => {}): Promise<Building> {
+function match(values: string[], fuzzy: boolean) {
+  return { [fuzzy ? "includesFuzzy" : "includesExactly"]: { values } };
+}
+
+export async function runPipeline(t: Target, opts: { candidates: number; detailed: number; strict?: boolean; relaxed?: boolean }, progress: Progress = () => {}): Promise<Building> {
   const since = new Date(Date.now() - 2 * 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  const fuzzy = !!opts.relaxed;
+  const aliasFilters: Record<string, unknown> = {
+    caption: match(t.aliases, fuzzy),
+    transcript: match(t.aliases, fuzzy),
+  };
+  const dubaiFilters: Record<string, unknown> = {
+    locationCountryCode: { includes: ["AE"] },
+    caption: match(["dubai"], fuzzy),
+    transcript: match(["dubai"], fuzzy),
+  };
+  if (fuzzy) {
+    for (const f of ["onScreenText", "hashtags", "locationName", "locationCity"]) {
+      aliasFilters[f] = match(t.aliases, true);
+      dubaiFilters[f] = match(["dubai"], true);
+    }
+  }
   progress({ stage: "Searching videos" });
   const basic = await searchContents(
     {
       operator: "and",
-      filters: { publishedAt: { after: since }, hasTranscript: true },
+      filters: { publishedAt: { after: since }, ...(fuzzy ? {} : { hasTranscript: true }) },
       queries: [
-        { operator: "or", filters: { caption: { includesExactly: { values: t.aliases } }, transcript: { includesExactly: { values: t.aliases } } } },
-        { operator: "or", filters: { locationCountryCode: { includes: ["AE"] }, caption: { includesExactly: { values: ["dubai"] } }, transcript: { includesExactly: { values: ["dubai"] } } } },
+        { operator: "or", filters: aliasFilters },
+        { operator: "or", filters: dubaiFilters },
         ...(opts.strict ? [{ operator: "or", filters: { caption: { includesExactly: { values: RES } }, transcript: { includesExactly: { values: RES } } } }] : []),
       ],
     },
@@ -42,10 +67,16 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   );
   let pre = basic.data.results.filter((c) => c.viewsCount && !["agent", "advert"].includes(classifySpeaker(c)));
   progress({ stage: "Filtering residents", found: pre.length });
-  if (hasLLM() && !opts.strict) {
-    const keep = await prefilter(t.name, pre);
-    const byId = new Map(pre.map((c) => [c.id, c]));
-    pre = keep.map((id) => byId.get(id)!);
+  if (hasLLM() && !opts.strict && pre.length > opts.detailed) {
+    try {
+      const keep = await prefilter(t.name, pre);
+      if (keep.length) {
+        const byId = new Map(pre.map((c) => [c.id, c]));
+        pre = keep.map((id) => byId.get(id)!);
+      }
+    } catch (err) {
+      console.error("prefilter failed", String(err).slice(0, 160));
+    }
   }
   progress({ stage: "Watching videos", found: pre.length });
   const ids = pre.slice(0, opts.detailed).map((c) => c.id);

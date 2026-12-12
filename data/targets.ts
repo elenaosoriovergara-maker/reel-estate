@@ -11,4 +11,6 @@ export const TARGETS: Target[] = [
   { slug: "discovery-gardens", name: "Discovery Gardens", area: "Discovery Gardens", kind: "area", aliases: ["discovery gardens"], listingSays: ["metro", "parking_resident", "pool"] },
   { slug: "palm-jumeirah", name: "Palm Jumeirah", area: "Palm Jumeirah", kind: "area", aliases: ["palm jumeirah"], listingSays: ["view", "pool", "gym"] },
   { slug: "dubai-hills", name: "Dubai Hills", area: "Dubai Hills Estate", kind: "area", aliases: ["dubai hills"], listingSays: ["kids_area", "pool", "gym"] },
+  { slug: "dip", name: "Dubai Investments Park", area: "DIP", kind: "area", aliases: ["dip", "dubai investments park", "dubai investment park"], listingSays: ["parking_resident", "shops", "metro"] },
+  { slug: "ritaj", name: "Ritaj", area: "Dubai Investments Park", kind: "building", aliases: ["ritaj", "ritaj dip", "al ritaj", "ritaj tower", "ritaj dubai investments park"], listingSays: ["pool", "gym", "parking_resident"] },
 ];

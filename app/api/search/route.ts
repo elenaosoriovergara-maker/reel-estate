@@ -1,5 +1,6 @@
-import { runPipeline, slugify } from "@/lib/pipeline";
+import { mergeBuildings, runPipeline, slugify, type Target } from "@/lib/pipeline";
 import { getBuilding, saveBuilding } from "@/lib/data";
+import { hasLLM, resolvePlace } from "@/lib/llm";
 import { TARGETS } from "@/data/targets";
 
 export const runtime = "nodejs";
@@ -16,7 +17,6 @@ export async function GET(req: Request) {
         send({ type: "error", message: "Type at least 2 characters." });
         return controller.close();
       }
-      const slug = `live-${slugify(q)}`;
       try {
         const lq = q.toLowerCase();
         const known = TARGETS.find((t) => t.aliases.includes(lq) || t.name.toLowerCase() === lq || t.area.toLowerCase() === lq);
@@ -25,16 +25,38 @@ export async function GET(req: Request) {
           send({ type: "done", building: seeded });
           return controller.close();
         }
-        const cached = await getBuilding(slug);
+        let target: Target = {
+          slug: `live-${slugify(q)}`,
+          name: q.replace(/\b\w/g, (c) => c.toUpperCase()),
+          area: "Dubai",
+          kind: "building",
+          aliases: [lq],
+          listingSays: ["pool", "gym", "parking_resident"],
+        };
+        if (hasLLM()) {
+          const info = await resolvePlace(q).catch(() => null);
+          if (info) {
+            target = {
+              slug: `live-${slugify(info.name)}`,
+              name: info.name,
+              area: info.area,
+              kind: info.kind,
+              aliases: [...new Set([lq, ...info.aliases])],
+              listingSays: target.listingSays,
+            };
+          }
+        }
+        const cached = await getBuilding(target.slug);
         if (cached) {
           send({ type: "done", building: cached });
           return controller.close();
         }
-        const b = await runPipeline(
-          { slug, name: q.replace(/\b\w/g, (c) => c.toUpperCase()), area: "Dubai", kind: "building", aliases: [q.toLowerCase()], listingSays: ["pool", "gym", "parking_resident"] },
-          { candidates: 40, detailed: 8 },
-          (p) => send({ type: "progress", ...p }),
-        );
+        let b = await runPipeline(target, { candidates: 40, detailed: 8 }, (p) => send({ type: "progress", ...p }));
+        if (b.videoCount < 3) {
+          const widen = (p: { stage: string; found?: number }) => send({ type: "progress", stage: "Widening search", found: p.found });
+          const b2 = await runPipeline(target, { candidates: 60, detailed: 8, relaxed: true }, widen);
+          b = mergeBuildings(b, b2);
+        }
         try { await saveBuilding(b); } catch {}
         send({ type: "done", building: b });
       } catch (e) {

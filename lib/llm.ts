@@ -44,7 +44,7 @@ export async function prefilter(place: string, items: OrianeContent[]): Promise<
   const list = items
     .map((c) => `${c.id} | @${c.profileHandle} | ${(c.title || c.caption || "").replace(/\s+/g, " ").slice(0, 220)}`)
     .join("\n");
-  const prompt = `We want public social videos that tell a renter what it is really like to live in "${place}" in Dubai: residents or visitors showing or talking about their apartment, building, community, daily life, walks, commute, traffic, noise, construction, amenities, pets, costs or problems there, including "which area should I live in" comparisons that discuss ${place}, and local news about living conditions there (fires, floods, construction). Be inclusive when unsure. Exclude: estate agents, property listings or investment pitches, developer marketing, ads/sponsored posts, restaurant, cafe, food, salon, shop or event promos and food reviews, news unrelated to living conditions, and posts where "${place}" is not the Dubai location (e.g. JVC the electronics brand). Return the ids to keep, most useful first.\n\n${list}`;
+  const prompt = `We want public social videos that tell a renter what it is really like to live in "${place}" in Dubai: residents or visitors showing or talking about their apartment, building, community, daily life, walks, commute, traffic, noise, construction, amenities, pets, costs or problems there, including "which area should I live in" comparisons that discuss ${place}, and local news about living conditions there (fires, floods, construction). Be inclusive when unsure — "${place}" may be a specific tower or community written with its parent area (e.g. "Ritaj DIP"), so keep videos that appear to be about a Dubai building or community with that name even if you don't recognise it. Exclude: estate agents, property listings or investment pitches, developer marketing, ads/sponsored posts, restaurant, cafe, food, salon, shop or event promos and food reviews, news unrelated to living conditions, and posts where "${place}" is not the Dubai location (e.g. JVC the electronics brand). Return the ids to keep, most useful first.\n\n${list}`;
   const out = await gemini<{ keep: string[] }>(prompt, {
     type: "object",
     properties: { keep: { type: "array", items: { type: "string" } } },
@@ -52,6 +52,37 @@ export async function prefilter(place: string, items: OrianeContent[]): Promise<
   });
   const valid = new Set(items.map((c) => c.id));
   return out.keep.filter((id) => valid.has(id));
+}
+
+export interface PlaceInfo {
+  name: string;
+  area: string;
+  kind: "building" | "area";
+  aliases: string[];
+}
+
+export async function resolvePlace(query: string): Promise<PlaceInfo | null> {
+  const out = await gemini<PlaceInfo>(
+    `A user typed "${query}" into a Dubai renter app that searches resident videos about buildings and areas. Identify the place:
+1. name: canonical English name (e.g. "Ritaj" -> "Ritaj", "the palm" -> "Palm Jumeirah").
+2. area: the parent Dubai community (e.g. "Dubai Investments Park" for Ritaj, "Dubai Marina" for Princess Tower); if the query IS an area, repeat its name.
+3. kind: "building" for a specific tower/complex, "area" for a district/community.
+4. aliases: up to 8 lowercase ways people write or say it — short forms, common spellings, forms including the parent area (e.g. "ritaj dip", "ritaj dubai investments park"), and "${query.toLowerCase()}" itself.
+If unsure, return your best guess — never return empty aliases.`,
+    {
+      type: "object",
+      properties: {
+        name: { type: "string" },
+        area: { type: "string" },
+        kind: { type: "string", enum: ["building", "area"] },
+        aliases: { type: "array", items: { type: "string" } },
+      },
+      required: ["name", "area", "kind", "aliases"],
+    },
+  );
+  const aliases = out.aliases.map((a) => a.trim().toLowerCase()).filter((a) => a.length > 1).slice(0, 8);
+  if (!out.name || !aliases.length) return null;
+  return { name: out.name, area: out.area || "Dubai", kind: out.kind === "area" ? "area" : "building", aliases };
 }
 
 export interface Extraction {
