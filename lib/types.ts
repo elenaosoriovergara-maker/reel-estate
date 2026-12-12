@@ -50,4 +50,5 @@ export interface Building {
   tags: TagSummary[];
   videos: Video[];
   coverThumbnail: string | null;
+  note?: string;
 }

@@ -1,4 +1,4 @@
-import { searchContents, postUrl, type OrianeContent } from "./oriane";
+import { searchContents, textAsset, postUrl, type OrianeContent } from "./oriane";
 import { classifySpeaker, extractFindings } from "./tagger";
 import { aggregate } from "./aggregate";
 import { hasLLM, prefilter, extractBatch, type Extraction } from "./llm";
@@ -11,6 +11,14 @@ export interface Target {
   kind: "area" | "building";
   aliases: string[];
   listingSays: string[];
+  box?: Box;
+}
+
+export interface Box {
+  minLatitude: number;
+  maxLatitude: number;
+  minLongitude: number;
+  maxLongitude: number;
 }
 
 export type Progress = (msg: { stage: string; found?: number }) => void;
@@ -30,45 +38,57 @@ export function slugify(s: string) {
 
 const RES = ["my apartment", "my building", "i live", "we live", "living in", "moved to", "my rent", "tenant", "landlord", "pros and cons", "neighbourhood", "neighborhood", "apartment tour", "my flat", "my home", "the community", "live here", "lived in"];
 
-const TEXT_FIELDS = ["caption", "transcript", "onScreenText", "hashtags", "locationName", "locationCity"];
+const HOME = [...RES, "apartment", "my room", "bhk", "studio", "villa", "townhouse", "rent", "home tour", "house tour", "room tour", "balcony", "community"];
+const TOUR = "a person giving a tour of the apartment they live in";
+const PLACE_FIELDS = ["caption", "transcript", "onScreenText", "hashtags", "locationName"];
 
-function match(values: string[], fuzzy: boolean) {
-  return { [fuzzy ? "includesFuzzy" : "includesExactly"]: { values } };
+function anyOf(fields: string[], values: string[]) {
+  return Object.fromEntries(fields.map((f) => [f, { includesExactly: { values } }]));
 }
 
 export async function runPipeline(t: Target, opts: { candidates: number; detailed: number; strict?: boolean; relaxed?: boolean; seen?: Set<string> }, progress: Progress = () => {}): Promise<Building> {
   const since = new Date(Date.now() - 2 * 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
-  const fuzzy = !!opts.relaxed;
-  const aliasFields = fuzzy ? TEXT_FIELDS : ["caption", "transcript"];
-  const dubaiFields = fuzzy ? ["caption", "transcript", "onScreenText", "hashtags", "locationName", "locationCity"] : ["caption", "transcript"];
-  const aliasExact: Record<string, unknown> = Object.fromEntries(aliasFields.map((f) => [f, { includesExactly: { values: t.aliases } }]));
-  // fuzzy matching does partial-word matching, so only apply it to multi-word or longer aliases
-  // (otherwise "ritaj" also matches "beritajateng")
-  const fuzzyOk = t.aliases.filter((a) => a.includes(" ") || a.length >= 6);
-  const aliasQuery: unknown = fuzzy && fuzzyOk.length
-    ? { operator: "or", queries: [
-        { operator: "or", filters: aliasExact },
-        { operator: "or", filters: Object.fromEntries(aliasFields.map((f) => [f, match(fuzzyOk, true)])) },
-      ] }
-    : { operator: "or", filters: aliasExact };
-  const dubaiFilters: Record<string, unknown> = {
-    locationCountryCode: { includes: ["AE"] },
-    ...Object.fromEntries(dubaiFields.map((f) => [f, match(["dubai"], fuzzy)])),
-  };
+  const box = t.box ? { locationCoordinates: { includes: { values: [t.box] } } } : {};
+  const place = { operator: "or", filters: anyOf(PLACE_FIELDS, t.aliases) };
+  const dubai = { operator: "or", filters: { locationCountryCode: { includes: ["AE"] }, ...anyOf(["caption", "transcript", "hashtags", "locationCity"], ["dubai"]), ...box } };
   progress({ stage: "Searching videos" });
-  const basic = await searchContents(
-    {
-      operator: "and",
-      filters: { publishedAt: { after: since }, ...(fuzzy ? {} : { hasTranscript: true }) },
-      queries: [
-        aliasQuery,
-        { operator: "or", filters: dubaiFilters },
-        ...(opts.strict ? [{ operator: "or", filters: { caption: { includesExactly: { values: RES } }, transcript: { includesExactly: { values: RES } } } }] : []),
-      ],
-    },
-    { limit: opts.candidates, projection: "basic" },
+  const wide = !!t.box && !opts.strict;
+  const assetId = wide ? await textAsset(TOUR) : null;
+  // candidate sources: the place name in text or a location tag, videos geotagged inside the place, and videos that look like a home tour
+  const searches = [
+    searchContents(
+      {
+        operator: "and",
+        filters: { publishedAt: { after: since }, ...(opts.relaxed ? {} : { hasTranscript: true }) },
+        queries: [place, dubai, ...(opts.strict ? [{ operator: "or", filters: anyOf(["caption", "transcript"], RES) }] : [])],
+      },
+      { limit: opts.candidates, projection: "basic" },
+    ),
+    wide
+      ? searchContents(
+          { operator: "and", filters: { publishedAt: { after: since }, ...box }, queries: [{ operator: "or", filters: anyOf(["caption", "transcript"], HOME) }] },
+          { limit: Math.ceil(opts.candidates / 2), projection: "basic" },
+        )
+      : null,
+    assetId
+      ? searchContents(
+          { operator: "and", filters: { publishedAt: { after: since }, visualSimilarity: { includes: { values: [{ assetId }] } } }, queries: [place, dubai] },
+          { limit: 10, projection: "basic", sort: "visualSimilarity" },
+        )
+      : null,
+  ];
+  const [text, geo, tour] = await Promise.all(
+    searches.map((s, i) =>
+      (s ?? Promise.resolve(null)).then((r) => r?.data.results ?? []).catch((err) => {
+        if (i === 0) throw err;
+        console.error("extra search failed", String(err).slice(0, 200));
+        return [] as OrianeContent[];
+      }),
+    ),
   );
-  let pre = basic.data.results.filter((c) => c.viewsCount && !opts.seen?.has(c.id) && !["agent", "advert"].includes(classifySpeaker(c)));
+  const geoIds = new Set(geo.map((c) => c.id));
+  const found = new Map([...text, ...geo, ...tour].map((c) => [c.id, c]));
+  let pre = [...found.values()].filter((c) => c.viewsCount && !opts.seen?.has(c.id) && !["agent", "advert"].includes(classifySpeaker(c)));
   progress({ stage: "Filtering residents", found: pre.length });
   if (hasLLM() && !opts.strict && pre.length) {
     try {
@@ -88,7 +108,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
     detailed = d.data.results;
   }
   const aliases = t.aliases.map((a) => a.toLowerCase());
-  const relevant = detailed.filter((c) => aliases.some((a) => textOf(c).includes(a)) && c.profileHandle && c.platform && c.viewsCount != null && c.publishedAt);
+  const relevant = detailed.filter((c) => (geoIds.has(c.id) || aliases.some((a) => textOf(c).includes(a))) && c.profileHandle && c.platform && c.viewsCount != null && c.publishedAt);
   progress({ stage: "Reading transcripts", found: relevant.length });
   const llm = new Map<string, Extraction>();
   const failed = new Set<string>();

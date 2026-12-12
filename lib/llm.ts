@@ -59,6 +59,8 @@ export interface PlaceInfo {
   area: string;
   kind: "building" | "area";
   aliases: string[];
+  areaAliases: string[];
+  box?: { minLatitude: number; maxLatitude: number; minLongitude: number; maxLongitude: number };
 }
 
 export async function resolvePlace(query: string): Promise<PlaceInfo | null> {
@@ -68,6 +70,8 @@ export async function resolvePlace(query: string): Promise<PlaceInfo | null> {
 2. area: the parent Dubai community (e.g. "Dubai Investments Park" for Ritaj, "Dubai Marina" for Princess Tower); if the query IS an area, repeat its name.
 3. kind: "building" for a specific tower/complex, "area" for a district/community.
 4. aliases: up to 8 lowercase ways people write or say it — short forms, common spellings, forms including the parent area (e.g. "ritaj dip", "ritaj dubai investments park"), and "${query.toLowerCase()}" itself.
+5. areaAliases: up to 5 lowercase ways people write the parent area from (2), including its usual short form (e.g. "dip", "dubai investments park", "dubai investment park").
+6. box: a latitude/longitude bounding box that covers the area from (2) (the whole community, not one tower).
 If unsure, return your best guess — never return empty aliases.`,
     {
       type: "object",
@@ -76,13 +80,24 @@ If unsure, return your best guess — never return empty aliases.`,
         area: { type: "string" },
         kind: { type: "string", enum: ["building", "area"] },
         aliases: { type: "array", items: { type: "string" } },
+        areaAliases: { type: "array", items: { type: "string" } },
+        box: {
+          type: "object",
+          properties: { minLatitude: { type: "number" }, maxLatitude: { type: "number" }, minLongitude: { type: "number" }, maxLongitude: { type: "number" } },
+          required: ["minLatitude", "maxLatitude", "minLongitude", "maxLongitude"],
+        },
       },
-      required: ["name", "area", "kind", "aliases"],
+      required: ["name", "area", "kind", "aliases", "areaAliases", "box"],
     },
   );
   const aliases = out.aliases.map((a) => a.trim().toLowerCase()).filter((a) => a.length > 1).slice(0, 8);
   if (!out.name || !aliases.length) return null;
-  return { name: out.name, area: out.area || "Dubai", kind: out.kind === "area" ? "area" : "building", aliases };
+  const b = out.box;
+  const span = (x: number, y: number) => y - x > 0.003 && y - x < 0.2;
+  // only trust a box that sits inside the Dubai emirate and is community-sized
+  const ok = b && b.minLatitude >= 24.6 && b.maxLatitude <= 25.4 && b.minLongitude >= 54.8 && b.maxLongitude <= 55.7 && span(b.minLatitude, b.maxLatitude) && span(b.minLongitude, b.maxLongitude);
+  const areaAliases = [...new Set([out.area ?? "", ...(out.areaAliases ?? [])].map((a) => a.trim().toLowerCase()).filter((a) => a.length > 1))].slice(0, 6);
+  return { name: out.name, area: out.area || "Dubai", kind: out.kind === "area" ? "area" : "building", aliases, areaAliases, box: ok ? b : undefined };
 }
 
 export interface Extraction {

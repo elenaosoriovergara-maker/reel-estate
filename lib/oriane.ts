@@ -77,6 +77,32 @@ export async function searchContents(
   return json;
 }
 
+const assets = new Map<string, string | null>();
+
+export async function textAsset(text: string): Promise<string | null> {
+  if (assets.has(text)) return assets.get(text)!;
+  const file = path.join(CACHE_DIR, `asset-${createHash("sha1").update(key().slice(-8) + text).digest("hex").slice(0, 16)}.json`);
+  let id: string | null = null;
+  try {
+    id = JSON.parse(await fs.readFile(file, "utf8")).id;
+  } catch {
+    try {
+      const res = await fetch(`${BASE}/rest/assets`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "text", text }),
+      });
+      id = (await res.json())?.data?.id ?? null;
+      if (id) {
+        await fs.mkdir(CACHE_DIR, { recursive: true });
+        await fs.writeFile(file, JSON.stringify({ id }));
+      }
+    } catch {}
+  }
+  assets.set(text, id);
+  return id;
+}
+
 export async function walletBalance(): Promise<number | null> {
   try {
     const res = await fetch(`${BASE}/rest/wallet`, { headers: { Authorization: `Bearer ${key()}` } });

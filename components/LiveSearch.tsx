@@ -7,7 +7,7 @@ import { ArrowLeft, Check, Loader2, SearchX, AlertCircle } from "lucide-react";
 import type { Building } from "@/lib/types";
 import { BuildingView } from "./BuildingView";
 
-const STAGES = ["Searching videos", "Filtering residents", "Watching videos", "Reading transcripts", "Building tags", "Widening search"];
+const STAGES = ["Searching videos", "Filtering residents", "Watching videos", "Reading transcripts", "Building tags", "Checking the area"];
 
 export function LiveSearch() {
   const q = useSearchParams().get("q") ?? "";
