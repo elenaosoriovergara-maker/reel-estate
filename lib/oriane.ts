@@ -3,9 +3,8 @@ import { promises as fs } from "fs";
 import path from "path";
 
 const BASE = "https://connect.oriane.xyz";
-const CACHE_DIR = process.env.VERCEL
-  ? path.join("/tmp", "reel-estate", "cache")
-  : path.join(process.cwd(), "data", "raw", "cache");
+const BUNDLED_CACHE = path.join(process.cwd(), "data", "raw", "cache");
+const RUNTIME_CACHE = process.env.VERCEL ? "/tmp/reel-estate/cache" : BUNDLED_CACHE;
 
 export type Projection = "basic" | "default" | "full";
 
@@ -58,10 +57,15 @@ export async function searchContents(
     sort: opts.sort ?? "viewsCount",
   });
   const hash = createHash("sha1").update(qs.toString() + JSON.stringify(body)).digest("hex").slice(0, 16);
-  const file = path.join(CACHE_DIR, `${hash}.json`);
+  const filename = `${hash}.json`;
   try {
-    return JSON.parse(await fs.readFile(file, "utf8"));
+    return JSON.parse(await fs.readFile(path.join(BUNDLED_CACHE, filename), "utf8"));
   } catch {}
+  if (RUNTIME_CACHE !== BUNDLED_CACHE) {
+    try {
+      return JSON.parse(await fs.readFile(path.join(RUNTIME_CACHE, filename), "utf8"));
+    } catch {}
+  }
   const res = await fetch(`${BASE}/rest/contents/search?${qs}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
@@ -71,8 +75,8 @@ export async function searchContents(
   if (!res.ok || !json.data) throw new Error(`Oriane search failed: ${res.status} ${JSON.stringify(json).slice(0, 300)}`);
   console.log(`[oriane] ${opts.projection} x${json.data.results.length} credits=${json.metadata?.creditsConsumed ?? 0}`);
   try {
-    await fs.mkdir(CACHE_DIR, { recursive: true });
-    await fs.writeFile(file, JSON.stringify(json));
+    await fs.mkdir(RUNTIME_CACHE, { recursive: true });
+    await fs.writeFile(path.join(RUNTIME_CACHE, filename), JSON.stringify(json));
   } catch {}
   return json;
 }
