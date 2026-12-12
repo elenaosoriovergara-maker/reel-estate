@@ -1,0 +1,352 @@
+{
+ "slug": "downtown-dubai",
+ "name": "Downtown Dubai",
+ "area": "Downtown",
+ "kind": "area",
+ "listingSays": [
+  "view",
+  "metro",
+  "pool"
+ ],
+ "videoCount": 2,
+ "latestVideoDate": "2026-10-22T08:00:07.000Z",
+ "lowData": true,
+ "tags": [
+  {
+   "tagId": "parking_resident",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "parking_visitor",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ev_charging",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "traffic",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ac",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "water",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "noise",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "construction",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "leaks",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "mould",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pests",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "lifts",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "maintenance",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-10-22T08:00:07.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "maintenance",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "I feel the maintenance is too much",
+     "confidence": 0.9,
+     "videoId": "cnt_53fe1b6f0870c71e5d9d88c818a5"
+    }
+   ]
+  },
+  {
+   "tagId": "pool",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "gym",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "sports",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "kids_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "wheelchair",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "metro",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "delivery",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pets",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pet_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "chiller",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "bills",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "crowding",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "security",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "view",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-10-13T08:00:06.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "I have a view opposite the tallest building in the world",
+     "confidence": 1,
+     "videoId": "cnt_f1ee54579213716712c77dc92d93"
+    }
+   ]
+  },
+  {
+   "tagId": "shops",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-10-13T08:00:06.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "Dubai Mall is my favorite",
+     "confidence": 1,
+     "videoId": "cnt_f1ee54579213716712c77dc92d93"
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "cnt_f1ee54579213716712c77dc92d93",
+   "url": "https://www.instagram.com/reel/DebVHN0h3g8/",
+   "platform": "instagram",
+   "platformId": "DebVHN0h3g8",
+   "creatorHandle": "curlytalesme",
+   "creatorName": "Curly Tales Middle East | A Fork Media Group Co.",
+   "views": 144566,
+   "publishedAt": "2026-10-13T08:00:06.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DebVHN0h3g8/thumbnail.webp",
+   "caption": "#InYourNeighborhood Pamala Serena takes us inside her beautiful Downtown Dubai home! From the subtle touches in her interiors to her love for Dubai Mall and everything being just minutes away, get a l",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_53fe1b6f0870c71e5d9d88c818a5",
+   "url": "https://www.instagram.com/reel/DeygUVXB3IP/",
+   "platform": "instagram",
+   "platformId": "DeygUVXB3IP",
+   "creatorHandle": "curlytalesme",
+   "creatorName": "Curly Tales Middle East | A Fork Media Group Co.",
+   "views": 115451,
+   "publishedAt": "2026-10-22T08:00:07.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DeygUVXB3IP/thumbnail.webp",
+   "caption": "#InYourNeighborhood Why Pamala Serena prefers apartment living in Downtown Dubai!\n\nAfter living in a Palm Jumeirah villa for seven years, Pamala opens up about her move to Downtown Dubai and why she l",
+   "speakerType": "resident"
+  }
+ ],
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DebVHN0h3g8/thumbnail.webp"
+}

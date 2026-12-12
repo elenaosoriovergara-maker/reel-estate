@@ -1,0 +1,298 @@
+{
+ "slug": "discovery-gardens",
+ "name": "Discovery Gardens",
+ "area": "Discovery Gardens",
+ "kind": "area",
+ "listingSays": [
+  "metro",
+  "parking_resident",
+  "pool"
+ ],
+ "videoCount": 0,
+ "latestVideoDate": null,
+ "lowData": true,
+ "tags": [
+  {
+   "tagId": "parking_resident",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "parking_visitor",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ev_charging",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "traffic",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ac",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "water",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "noise",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "construction",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "leaks",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "mould",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pests",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "lifts",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "maintenance",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pool",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "gym",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "sports",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "kids_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "wheelchair",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "metro",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "delivery",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pets",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pet_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "chiller",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "bills",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "crowding",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "security",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "view",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "shops",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  }
+ ],
+ "videos": [],
+ "coverThumbnail": null
+}

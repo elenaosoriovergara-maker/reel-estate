@@ -1,0 +1,404 @@
+{
+ "slug": "palm-jumeirah",
+ "name": "Palm Jumeirah",
+ "area": "Palm Jumeirah",
+ "kind": "area",
+ "listingSays": [
+  "view",
+  "pool",
+  "gym"
+ ],
+ "videoCount": 4,
+ "latestVideoDate": "2026-12-08T14:30:58.000Z",
+ "lowData": true,
+ "tags": [
+  {
+   "tagId": "parking_resident",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "parking_visitor",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ev_charging",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "traffic",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ac",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "water",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "noise",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "construction",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "leaks",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "mould",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pests",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "lifts",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "maintenance",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-10-22T08:00:07.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "maintenance",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "I was in the villa for seven years",
+     "confidence": 0.9,
+     "videoId": "cnt_53fe1b6f0870c71e5d9d88c818a5"
+    }
+   ]
+  },
+  {
+   "tagId": "pool",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "gym",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-03-03T16:02:55.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "gym",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "still going to the gym every day",
+     "confidence": 0.9,
+     "videoId": "cnt_f8dcbd25904062455e45033f3b89"
+    }
+   ]
+  },
+  {
+   "tagId": "sports",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "kids_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "wheelchair",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "metro",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "delivery",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-03-03T16:02:55.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "delivery",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "had food delivered to my door",
+     "confidence": 0.9,
+     "videoId": "cnt_f8dcbd25904062455e45033f3b89"
+    }
+   ]
+  },
+  {
+   "tagId": "pets",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pet_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "chiller",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "bills",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "crowding",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "security",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-03-03T16:02:55.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "security",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "there's been a few bangs",
+     "confidence": 0.8,
+     "videoId": "cnt_f8dcbd25904062455e45033f3b89"
+    }
+   ]
+  },
+  {
+   "tagId": "view",
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
+   "problemCount": 0,
+   "latestDate": "2026-12-08T14:30:58.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
+   "evidence": [
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "when I get money, I go to Palm Jumeirah",
+     "confidence": 0.8,
+     "videoId": "cnt_1495c92ad8bcb3a696468e3a1681"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "This isn’t just a view, it’s a full-on personality trait",
+     "confidence": 0.9,
+     "videoId": "cnt_2b415a293d56e56da5f765fbd9be"
+    }
+   ]
+  },
+  {
+   "tagId": "shops",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  }
+ ],
+ "videos": [
+  {
+   "id": "cnt_1495c92ad8bcb3a696468e3a1681",
+   "url": "https://www.instagram.com/reel/DgsNTCVNJWD/",
+   "platform": "instagram",
+   "platformId": "DgsNTCVNJWD",
+   "creatorHandle": "saheerhejmadi",
+   "creatorName": "Saheer Hejmadi",
+   "views": 219064,
+   "publishedAt": "2026-12-08T14:30:58.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgsNTCVNJWD/thumbnail.webp",
+   "caption": "different area different accents😂💀\n\nWhich area do you live in Dubai🇦🇪?",
+   "speakerType": "visitor"
+  },
+  {
+   "id": "cnt_53fe1b6f0870c71e5d9d88c818a5",
+   "url": "https://www.instagram.com/reel/DeygUVXB3IP/",
+   "platform": "instagram",
+   "platformId": "DeygUVXB3IP",
+   "creatorHandle": "curlytalesme",
+   "creatorName": "Curly Tales Middle East | A Fork Media Group Co.",
+   "views": 115451,
+   "publishedAt": "2026-10-22T08:00:07.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DeygUVXB3IP/thumbnail.webp",
+   "caption": "#InYourNeighborhood Why Pamala Serena prefers apartment living in Downtown Dubai!\n\nAfter living in a Palm Jumeirah villa for seven years, Pamala opens up about her move to Downtown Dubai and why she l",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_2b415a293d56e56da5f765fbd9be",
+   "url": "https://www.instagram.com/reel/DWRdyBQDFxD/",
+   "platform": "instagram",
+   "platformId": "DWRdyBQDFxD",
+   "creatorHandle": "luxoeus",
+   "creatorName": "Luxoeus™",
+   "views": 110039,
+   "publishedAt": "2026-03-24T15:54:47.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DWRdyBQDFxD/thumbnail.webp",
+   "caption": "Living in a literal simulation where the horizon hits different from a $100M villa. This isn’t just a view, it’s a full-on personality trait at this point. \n\nThe Palm Jumeirah really out here proving ",
+   "speakerType": "visitor"
+  },
+  {
+   "id": "cnt_f8dcbd25904062455e45033f3b89",
+   "url": "https://www.tiktok.com/@tabbyknightt/video/7613060455631785237",
+   "platform": "tiktok",
+   "platformId": "7613060455631785237",
+   "creatorHandle": "tabbyknightt",
+   "creatorName": "Tabbyknightt",
+   "views": 88300,
+   "publishedAt": "2026-03-03T16:02:55.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7613060455631785237/thumbnail.webp",
+   "caption": "A few bangs = security  #dubai #dxb #uae #missile ",
+   "speakerType": "resident"
+  }
+ ],
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgsNTCVNJWD/thumbnail.webp"
+}

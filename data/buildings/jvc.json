@@ -1,0 +1,413 @@
+{
+ "slug": "jvc",
+ "name": "JVC",
+ "area": "Jumeirah Village Circle",
+ "kind": "area",
+ "listingSays": [
+  "pool",
+  "gym",
+  "parking_resident"
+ ],
+ "videoCount": 4,
+ "latestVideoDate": "2026-12-04T18:26:33.000Z",
+ "lowData": true,
+ "tags": [
+  {
+   "tagId": "parking_resident",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "parking_visitor",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ev_charging",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "traffic",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-10-21T13:40:16.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "traffic",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "During rush hour it gets unbelievable",
+     "confidence": 0.95,
+     "videoId": "cnt_6935cf766df3fc9b69736887a55f"
+    }
+   ]
+  },
+  {
+   "tagId": "ac",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "water",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "noise",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "construction",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-10-21T13:40:16.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "construction",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "it's so full of construction. Literally everywhere you look",
+     "confidence": 0.95,
+     "videoId": "cnt_6935cf766df3fc9b69736887a55f"
+    }
+   ]
+  },
+  {
+   "tagId": "leaks",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "mould",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pests",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "lifts",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "maintenance",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pool",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-06-17T11:54:09.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "pool",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "We have a pool",
+     "confidence": 0.9,
+     "videoId": "cnt_0e4e0323562b38f8c6770d8820bc"
+    }
+   ]
+  },
+  {
+   "tagId": "gym",
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
+   "problemCount": 0,
+   "latestDate": "2026-09-03T08:43:36.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
+   "evidence": [
+    {
+     "tagId": "gym",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "The gym literally has everything you need",
+     "confidence": 0.9,
+     "videoId": "cnt_0e4e0323562b38f8c6770d8820bc"
+    },
+    {
+     "tagId": "gym",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "Reformary Pilates Studios in JVC",
+     "confidence": 0.8,
+     "videoId": "cnt_fc589d9fc5cd4ab92a7558f3b06c"
+    }
+   ]
+  },
+  {
+   "tagId": "sports",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "kids_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "wheelchair",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "metro",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "delivery",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pets",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pet_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "chiller",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "bills",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "crowding",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "security",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "view",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-12-04T18:26:33.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "view",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "they don't show you the Burge View",
+     "confidence": 0.8,
+     "videoId": "cnt_75cb923ed5286ff9938ab952c366"
+    }
+   ]
+  },
+  {
+   "tagId": "shops",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-10-21T13:40:16.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "there's almost none",
+     "confidence": 0.8,
+     "videoId": "cnt_6935cf766df3fc9b69736887a55f"
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "cnt_0e4e0323562b38f8c6770d8820bc",
+   "url": "https://www.tiktok.com/@karam.sahyouni/video/7652331385339874581",
+   "platform": "tiktok",
+   "platformId": "7652331385339874581",
+   "creatorHandle": "karam.sahyouni",
+   "creatorName": "ItsKaram",
+   "views": 143200,
+   "publishedAt": "2026-06-17T11:54:09.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7652331385339874581/thumbnail.webp",
+   "caption": "This is THEE creative Dubai apartment #apartmenttour #dubaihomes #dubairealestate #rentingindubai #dubai ",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_75cb923ed5286ff9938ab952c366",
+   "url": "https://www.tiktok.com/@80.resells/video/7715516994585414934",
+   "platform": "tiktok",
+   "platformId": "7715516994585414934",
+   "creatorHandle": "80.resells",
+   "creatorName": "RESELLS80",
+   "views": 118600,
+   "publishedAt": "2026-12-04T18:26:33.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7715516994585414934/thumbnail.webp",
+   "caption": "Don’t fall for the facade, Dubai does NOT mean they’re rich!",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_fc589d9fc5cd4ab92a7558f3b06c",
+   "url": "https://www.tiktok.com/@yasminesays/video/7681226929680207124",
+   "platform": "tiktok",
+   "platformId": "7681226929680207124",
+   "creatorHandle": "yasminesays",
+   "creatorName": "Yasmine Shaban",
+   "views": 43300,
+   "publishedAt": "2026-09-03T08:43:36.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7681226929680207124/thumbnail.webp",
+   "caption": "If you’ve just moved to Dubai, this is for you: 👙 La Dolce Vita, @thesecretsocietyapp, The Insidr 🍽️ + 🚕 @Careem UAE  💅🏼 @casahabibti  🏋🏽‍♀️ 1Rebel DIFC 🧘🏽‍♀️ ClassPass, @The Reformery Pilate",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_6935cf766df3fc9b69736887a55f",
+   "url": "https://www.tiktok.com/@elena.corsiglia/video/7699115478110801184",
+   "platform": "tiktok",
+   "platformId": "7699115478110801184",
+   "creatorHandle": "elena.corsiglia",
+   "creatorName": "Elena Corsiglia | Dubai life",
+   "views": 38600,
+   "publishedAt": "2026-10-21T13:40:16.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7699115478110801184/thumbnail.webp",
+   "caption": "I’m so sad to leave this apartment it was so modern and bright! But it’s time to explore another neighborhood, please send me any recommendations for other areas in Dubai I should try next 🧡",
+   "speakerType": "resident"
+  }
+ ],
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7652331385339874581/thumbnail.webp"
+}

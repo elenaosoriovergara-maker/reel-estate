@@ -1,0 +1,426 @@
+{
+ "slug": "business-bay",
+ "name": "Business Bay",
+ "area": "Business Bay",
+ "kind": "area",
+ "listingSays": [
+  "view",
+  "pool",
+  "gym"
+ ],
+ "videoCount": 5,
+ "latestVideoDate": "2026-10-10T10:23:17.000Z",
+ "lowData": false,
+ "tags": [
+  {
+   "tagId": "parking_resident",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-09-14T16:06:03.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "parking_resident",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "paying for parking at work",
+     "confidence": 0.9,
+     "videoId": "cnt_6a2b3eb168ea71325933adf706ac"
+    }
+   ]
+  },
+  {
+   "tagId": "parking_visitor",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ev_charging",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "traffic",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-09-14T16:06:03.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "traffic",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "drive there on the Dubai roads in the traffic",
+     "confidence": 0.8,
+     "videoId": "cnt_6a2b3eb168ea71325933adf706ac"
+    }
+   ]
+  },
+  {
+   "tagId": "ac",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "water",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "noise",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "construction",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-02-16T12:46:52.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "construction",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "Business Bay right now, they're doing a lot of construction",
+     "confidence": 1,
+     "videoId": "cnt_8b4bf2d72896267af1d302d91d08"
+    }
+   ]
+  },
+  {
+   "tagId": "leaks",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "mould",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pests",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "lifts",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "maintenance",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pool",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "gym",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "sports",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "kids_area",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-10-03T08:03:11.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "kids_area",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "Got a cute little kids park.",
+     "confidence": 0.9,
+     "videoId": "cnt_de4a8c73c1932ba57442d5d73b35"
+    }
+   ]
+  },
+  {
+   "tagId": "wheelchair",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "metro",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "delivery",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pets",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pet_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "chiller",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "bills",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "crowding",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "security",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "view",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-10-10T10:23:17.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "this is the view we are in business bay now",
+     "confidence": 0.9,
+     "videoId": "cnt_9e45ed652f24761c1ae6cb889410"
+    }
+   ]
+  },
+  {
+   "tagId": "shops",
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
+   "problemCount": 0,
+   "latestDate": "2026-10-03T08:03:11.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "Casa Habibti in Business Bay for the girlies",
+     "confidence": 0.9,
+     "videoId": "cnt_fc589d9fc5cd4ab92a7558f3b06c"
+    },
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "local amenities? Oh yeah, no, that's top notch.",
+     "confidence": 0.9,
+     "videoId": "cnt_de4a8c73c1932ba57442d5d73b35"
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "cnt_8b4bf2d72896267af1d302d91d08",
+   "url": "https://www.tiktok.com/@mellyx413/video/7607443316958940429",
+   "platform": "tiktok",
+   "platformId": "7607443316958940429",
+   "creatorHandle": "mellyx413",
+   "creatorName": "Melevate 🌎 ✈️",
+   "views": 80300,
+   "publishedAt": "2026-02-16T12:46:52.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7607443316958940429/thumbnail.webp",
+   "caption": "Are you moving to Dubai 🇦🇪? #dubai🇦🇪 #dubaitiktoker #dubaitiktok🇦🇪 #livingindubai #workindubai ",
+   "speakerType": "visitor"
+  },
+  {
+   "id": "cnt_9e45ed652f24761c1ae6cb889410",
+   "url": "https://www.tiktok.com/@zhilabeauty/video/7694982760863190294",
+   "platform": "tiktok",
+   "platformId": "7694982760863190294",
+   "creatorHandle": "zhilabeauty",
+   "creatorName": "ZhilaBeauty",
+   "views": 58700,
+   "publishedAt": "2026-10-10T10:23:17.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7694982760863190294/thumbnail.webp",
+   "caption": "Get unready with me + my Dubai apartment tour 🏙️✨ I finally made it! Come in with me on my first day, have a little nosy around the first apartment I’m staying in during my month in Dubai, gurwm , or",
+   "speakerType": "visitor"
+  },
+  {
+   "id": "cnt_fc589d9fc5cd4ab92a7558f3b06c",
+   "url": "https://www.tiktok.com/@yasminesays/video/7681226929680207124",
+   "platform": "tiktok",
+   "platformId": "7681226929680207124",
+   "creatorHandle": "yasminesays",
+   "creatorName": "Yasmine Shaban",
+   "views": 43300,
+   "publishedAt": "2026-09-03T08:43:36.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7681226929680207124/thumbnail.webp",
+   "caption": "If you’ve just moved to Dubai, this is for you: 👙 La Dolce Vita, @thesecretsocietyapp, The Insidr 🍽️ + 🚕 @Careem UAE  💅🏼 @casahabibti  🏋🏽‍♀️ 1Rebel DIFC 🧘🏽‍♀️ ClassPass, @The Reformery Pilate",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_de4a8c73c1932ba57442d5d73b35",
+   "url": "https://www.instagram.com/reel/DeBlISoFaW_/",
+   "platform": "instagram",
+   "platformId": "DeBlISoFaW_",
+   "creatorHandle": "lovindubai",
+   "creatorName": "Lovin Dubai | لوڤن دبي",
+   "views": 30017,
+   "publishedAt": "2026-10-03T08:03:11.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DeBlISoFaW_/thumbnail.webp",
+   "caption": "Property finder say this is some of the best communities to live in Dubai... 👀⁠\nWell, today we're going to put that to test and ask people to see if that's right 🤔⁠\n⁠\n#lovinAD @propertyfinder",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_6a2b3eb168ea71325933adf706ac",
+   "url": "https://www.tiktok.com/@eat_and_travel_with_me/video/7685422881634864406",
+   "platform": "tiktok",
+   "platformId": "7685422881634864406",
+   "creatorHandle": "eat_and_travel_with_me",
+   "creatorName": "Eat & Travel With Me",
+   "views": 25600,
+   "publishedAt": "2026-09-14T16:06:03.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7685422881634864406/thumbnail.webp",
+   "caption": "🚗 Looking for a driver in Dubai?   📲 +971 55 630 9165   Make sure to say Melissa recommended you when you message him! Honestly one of the biggest conveniences of living in Dubai. Having someone pic",
+   "speakerType": "resident"
+  }
+ ],
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7607443316958940429/thumbnail.webp"
+}

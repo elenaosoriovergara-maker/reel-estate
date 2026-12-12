@@ -1,0 +1,408 @@
+{
+ "slug": "jlt",
+ "name": "JLT",
+ "area": "Jumeirah Lake Towers",
+ "kind": "area",
+ "listingSays": [
+  "metro",
+  "pool",
+  "parking_resident"
+ ],
+ "videoCount": 5,
+ "latestVideoDate": "2026-12-04T02:16:31.000Z",
+ "lowData": true,
+ "tags": [
+  {
+   "tagId": "parking_resident",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "parking_visitor",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ev_charging",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "traffic",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "ac",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 0,
+   "problemCount": 1,
+   "latestDate": "2026-09-28T21:23:28.000Z",
+   "summaryLine": "1 video reports a problem",
+   "evidence": [
+    {
+     "tagId": "ac",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "when i came back the ac was not on",
+     "confidence": 0.9,
+     "videoId": "cnt_bb494398de7a16817a977b2291cb"
+    }
+   ]
+  },
+  {
+   "tagId": "water",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "noise",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "construction",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "leaks",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "mould",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pests",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "lifts",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "maintenance",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pool",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "gym",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "sports",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "kids_area",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-11-02T05:39:11.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "kids_area",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "All of these are retail stores, kids play area.",
+     "confidence": 0.9,
+     "videoId": "cnt_434bbe51a6a03375e9a1bc23c2da"
+    }
+   ]
+  },
+  {
+   "tagId": "wheelchair",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "metro",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "delivery",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "pets",
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
+   "problemCount": 0,
+   "latestDate": "2026-12-04T02:16:31.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "pets",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "stray cats in my neighborhood",
+     "confidence": 0.9,
+     "videoId": "cnt_88a20099de8b12196a4db109fb89"
+    }
+   ]
+  },
+  {
+   "tagId": "pet_area",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "chiller",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "bills",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "crowding",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "security",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "view",
+   "state": "none",
+   "videoCount": 0,
+   "goodCount": 0,
+   "problemCount": 0,
+   "latestDate": null,
+   "summaryLine": "Not found in resident videos",
+   "evidence": []
+  },
+  {
+   "tagId": "shops",
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
+   "problemCount": 0,
+   "latestDate": "2026-12-01T08:29:42.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "there were a lot of cute restaurants and cafes",
+     "confidence": 0.9,
+     "videoId": "cnt_6935cf766df3fc9b69736887a55f"
+    },
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "it is probably I think one of the best communities",
+     "confidence": 0.8,
+     "videoId": "cnt_2a30ae72d0732e6a4132752d73fd"
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "cnt_6935cf766df3fc9b69736887a55f",
+   "url": "https://www.tiktok.com/@elena.corsiglia/video/7699115478110801184",
+   "platform": "tiktok",
+   "platformId": "7699115478110801184",
+   "creatorHandle": "elena.corsiglia",
+   "creatorName": "Elena Corsiglia | Dubai life",
+   "views": 38600,
+   "publishedAt": "2026-10-21T13:40:16.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7699115478110801184/thumbnail.webp",
+   "caption": "I’m so sad to leave this apartment it was so modern and bright! But it’s time to explore another neighborhood, please send me any recommendations for other areas in Dubai I should try next 🧡",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_88a20099de8b12196a4db109fb89",
+   "url": "https://www.tiktok.com/@elena.corsiglia/video/7715266874837159201",
+   "platform": "tiktok",
+   "platformId": "7715266874837159201",
+   "creatorHandle": "elena.corsiglia",
+   "creatorName": "Elena Corsiglia | Dubai life",
+   "views": 29700,
+   "publishedAt": "2026-12-04T02:16:31.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7715266874837159201/thumbnail.webp",
+   "caption": "I signed up for 2 shifts a week, through the local charity called JLT Cats. There are multiple cat houses around JLT that need volunteers so If you are around and want to get involved or foster a kitt",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_bb494398de7a16817a977b2291cb",
+   "url": "https://www.instagram.com/reel/Dd2IzA9IgVj/",
+   "platform": "instagram",
+   "platformId": "Dd2IzA9IgVj",
+   "creatorHandle": "mallikaindubai",
+   "creatorName": "Mallika Boobna",
+   "views": 7958,
+   "publishedAt": "2026-09-28T21:23:28.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/Dd2IzA9IgVj/thumbnail.webp",
+   "caption": "Happy Monday ✈️🤍🙏",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_2a30ae72d0732e6a4132752d73fd",
+   "url": "https://www.instagram.com/reel/DgZjP8nInff/",
+   "platform": "instagram",
+   "platformId": "DgZjP8nInff",
+   "creatorHandle": "jltbydmcc",
+   "creatorName": "JLT (Jumeirah Lakes Towers)",
+   "views": 6174,
+   "publishedAt": "2026-12-01T08:29:42.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DgZjP8nInff/thumbnail.webp",
+   "caption": "Cafe Isan began with Lisa and Patthama 🇹🇭\n\nA shared love for Thai food, bold flavours and the kind of meal that feels like a trip to Thailand.\n\nFor the co-founders, it was always about bringing a re",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_434bbe51a6a03375e9a1bc23c2da",
+   "url": "https://www.instagram.com/reel/DfOkuYmtpIV/",
+   "platform": "instagram",
+   "platformId": "DfOkuYmtpIV",
+   "creatorHandle": "mallikaindubai",
+   "creatorName": "Mallika Boobna",
+   "views": 5819,
+   "publishedAt": "2026-11-02T05:39:11.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfOkuYmtpIV/thumbnail.webp",
+   "caption": "Where I stayed. Where I bought. Where it all started. JLT.",
+   "speakerType": "resident"
+  }
+ ],
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7699115478110801184/thumbnail.webp"
+}
