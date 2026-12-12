@@ -2,7 +2,7 @@ import { ExternalLink, Play } from "lucide-react";
 import type { Video } from "@/lib/types";
 import { fmtDate, fmtViews, PLATFORM_LABEL } from "@/lib/format";
 
-export function VideoThumb({ v, className = "" }: { v: Video; className?: string }) {
+export function VideoThumb({ v, className = "", showViews = false }: { v: Video; className?: string; showViews?: boolean }) {
   return (
     <div className={`relative overflow-hidden rounded-xl bg-none-bg ${className}`}>
       {v.thumbnailUrl && (
@@ -15,6 +15,7 @@ export function VideoThumb({ v, className = "" }: { v: Video; className?: string
       <span className="absolute left-1.5 top-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
         {PLATFORM_LABEL[v.platform]}
       </span>
+      {showViews && <span className="absolute bottom-1.5 right-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[10px] font-semibold text-white">{fmtViews(v.views)} views</span>}
     </div>
   );
 }

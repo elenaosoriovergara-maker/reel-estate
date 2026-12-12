@@ -2,14 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckSquare, Quote, Video as VideoIcon, Eye, MessageSquare, X, ThumbsUp, AlertTriangle, Info } from "lucide-react";
+import { ArrowLeft, CheckSquare, Quote, Video as VideoIcon, Eye, MessageSquare, X, ThumbsUp, AlertTriangle, Info, Sparkles } from "lucide-react";
 import type { Building, TagSummary, Video } from "@/lib/types";
 import { CATEGORIES, TAG_BY_ID } from "@/lib/tags";
 import { DEALBREAKERS } from "@/lib/dealbreakers";
 import { fmtDate } from "@/lib/format";
+import { summarize } from "@/lib/summary";
 import { Icon } from "./Icon";
 import { StatePill, STATE_META } from "./StatePill";
 import { VideoMeta, VideoRailCard, VideoThumb } from "./VideoCard";
+
+function categoryId(category: string) {
+  return `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+}
 
 function TagTile({ t, onOpen, highlight }: { t: TagSummary; onOpen: () => void; highlight: boolean }) {
   const def = TAG_BY_ID[t.tagId];
@@ -21,7 +26,7 @@ function TagTile({ t, onOpen, highlight }: { t: TagSummary; onOpen: () => void; 
       onClick={onOpen}
       disabled={disabled}
       aria-label={`${def.label}: ${m.label}. ${t.summaryLine}`}
-      className={`flex flex-col items-start gap-1.5 rounded-[var(--radius)] border p-3 text-left transition ${m.cls} ${
+      className={`flex min-h-[112px] flex-col items-start gap-2 rounded-[20px] border p-3 text-left shadow-sm transition ${m.cls} ${
         disabled ? "cursor-default opacity-70" : "hover:shadow-md active:scale-[.98]"
       } ${highlight ? "ring-2 ring-accent ring-offset-1" : ""}`}
     >
@@ -52,16 +57,18 @@ function EvidenceSheet({ t, videos, onClose }: { t: TagSummary; videos: Map<stri
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <button className="absolute inset-0 bg-black/40" aria-label="Close" onClick={onClose} tabIndex={-1} />
       <div className="sheet-in relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-2xl sm:rounded-3xl">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line sm:hidden" />
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-bg"><Icon name={def.icon} size={22} /></span>
-            <div>
-              <h2 id="sheet-title" className="font-display text-lg font-semibold">{def.label}</h2>
-              <StatePill state={t.state} />
+        <div className="sticky top-0 z-10 -mx-5 -mt-5 mb-3 bg-surface px-5 pb-3 pt-3">
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line sm:hidden" />
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-bg"><Icon name={def.icon} size={22} /></span>
+              <div>
+                <h2 id="sheet-title" className="font-display text-lg font-semibold">{def.label}</h2>
+                <StatePill state={t.state} />
+              </div>
             </div>
+            <button ref={closeRef} onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-bg" aria-label="Close evidence"><X size={20} /></button>
           </div>
-          <button ref={closeRef} onClick={onClose} className="rounded-full p-2 hover:bg-bg" aria-label="Close evidence"><X size={20} /></button>
         </div>
         <p className="mt-4 text-sm">{t.summaryLine}.</p>
         {t.state === "once" && <p className="mt-1 text-xs text-muted">Only one video so far — treat as a hint, not a pattern.</p>}
@@ -72,7 +79,7 @@ function EvidenceSheet({ t, videos, onClose }: { t: TagSummary; videos: Map<stri
             return (
               <li key={e.videoId} className="rounded-2xl border border-line p-3">
                 <a href={v.url} target="_blank" rel="noopener noreferrer" className="flex gap-3" aria-label={`Watch on original platform: video by @${v.creatorHandle}`}>
-                  <VideoThumb v={v} className="h-24 w-16 shrink-0" />
+                  <VideoThumb v={v} className="aspect-[3/4] w-24 shrink-0" />
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${e.sentiment === "good" ? "bg-good-bg text-good" : "bg-watch-bg text-watch"}`}>
@@ -105,9 +112,9 @@ function Checklist({ b, onClose }: { b: Building; onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label="Viewing checklist">
       <button className="absolute inset-0 bg-black/40" aria-label="Close" onClick={onClose} tabIndex={-1} />
       <div className="sheet-in relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 sm:rounded-3xl">
-        <div className="flex items-center justify-between">
+        <div className="flex min-h-11 items-center justify-between">
           <h2 className="font-display text-lg font-semibold">Viewing checklist</h2>
-          <button onClick={onClose} className="rounded-full p-2 hover:bg-bg" aria-label="Close checklist"><X size={20} /></button>
+          <button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-bg" aria-label="Close checklist"><X size={20} /></button>
         </div>
         <p className="mt-1 text-sm text-muted">Check these in person at {b.name}.</p>
         <ul className="mt-4 space-y-2">
@@ -150,15 +157,33 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
   const focusTags = new Set<string>(focus ? DEALBREAKERS.find((d) => d.id === focus)?.tags ?? [] : []);
   const loves = b.tags.filter((t) => t.state === "good").sort((a, c) => c.videoCount - a.videoCount).slice(0, 3);
   const watch = b.tags.filter((t) => t.state === "watch" || t.state === "mixed").sort((a, c) => c.problemCount - a.problemCount).slice(0, 3);
+  const summary = summarize(b);
   const openTag = open ? byId.get(open) : null;
 
   return (
     <main className="mx-auto max-w-5xl px-5 pb-10 pt-4">
-      <Link href={backHref} className="inline-flex items-center gap-1 rounded-full py-2 text-sm text-muted hover:text-ink"><ArrowLeft size={16} /> Search</Link>
+      <Link href={backHref} className="inline-flex min-h-11 items-center gap-1 rounded-full py-2 text-sm text-muted hover:text-ink"><ArrowLeft size={16} /> Search</Link>
+
+      {b.videos.length > 0 && (
+        <section className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-1" aria-label="Recent resident videos">
+          {b.videos.slice(0, 5).map((video) => (
+            <a
+              key={video.id}
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-[27vw] max-w-[180px] shrink-0 snap-start"
+              aria-label={`Open ${video.platform} video by @${video.creatorHandle}, ${video.views} views`}
+            >
+              <VideoThumb v={video} className="aspect-[3/4] rounded-[20px]" showViews />
+            </a>
+          ))}
+        </section>
+      )}
 
       <header className="mt-2">
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">{b.kind === "area" ? "Area" : "Building"} · {b.area}</p>
-        <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{b.name}</h1>
+        <h1 className="mt-1 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{b.name}</h1>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
           <VideoIcon size={14} /> {b.videoCount} resident {b.videoCount === 1 ? "video" : "videos"}{b.latestVideoDate ? ` · latest ${fmtDate(b.latestVideoDate)}` : ""}
         </p>
@@ -169,7 +194,65 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
         )}
       </header>
 
-      <section aria-label="Listing vs residents" className="mt-5 rounded-[var(--radius)] border border-line bg-surface p-4">
+      <section aria-labelledby="saying-title" className="mt-5 rounded-[20px] border border-line bg-surface p-4 shadow-sm">
+        <h2 id="saying-title" className="flex items-center gap-2 font-display text-lg font-semibold"><Sparkles size={18} className="text-accent" /> Residents are saying</h2>
+        <div className="mt-2 space-y-1.5 text-sm leading-6">
+          {summary.map((line) => <p key={line}>{line}</p>)}
+        </div>
+        <p className="mt-3 text-xs text-muted">Summary built from {b.videoCount} public resident {b.videoCount === 1 ? "video" : "videos"}. Not an official rating.</p>
+      </section>
+
+      <section className="mt-5 rounded-[20px] border border-line bg-surface p-4 shadow-sm" aria-labelledby="glance-title">
+        <h2 id="glance-title" className="font-display text-lg font-semibold">At a glance</h2>
+        <ul className="mt-2 divide-y divide-line">
+          {CATEGORIES.map((category) => {
+            const tags = b.tags.filter((tag) => TAG_BY_ID[tag.tagId].category === category);
+            const good = tags.filter((tag) => tag.state === "good").length;
+            const middle = tags.filter((tag) => tag.state === "mixed" || tag.state === "once").length;
+            const watchCount = tags.filter((tag) => tag.state === "watch").length;
+            const noData = tags.filter((tag) => tag.state === "none").length;
+            const label = [
+              ...(good ? [`${good} good`] : []),
+              ...(watchCount ? [`${watchCount} watch`] : []),
+              ...(middle ? [`${middle} mixed/once`] : []),
+            ];
+            const firstTag = tags[0];
+            return (
+              <li key={category}>
+                <button
+                  type="button"
+                  className="flex min-h-[68px] w-full items-center gap-3 py-2 text-left"
+                  onClick={() => {
+                    document.getElementById(categoryId(category))?.scrollIntoView({
+                      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                      block: "start",
+                    });
+                  }}
+                  aria-label={`Jump to ${category} tags`}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2 text-xs font-semibold">
+                      {firstTag && <Icon name={TAG_BY_ID[firstTag.tagId].icon} size={16} />}
+                      {category}
+                      <span className="ml-auto text-right text-[10px] font-medium text-muted">
+                        {label.length ? label.join(" · ") : `${noData} no data`}
+                      </span>
+                    </span>
+                    <span className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-none-bg" aria-hidden="true">
+                      {good > 0 && <span className="bg-good" style={{ width: `${(good / tags.length) * 100}%` }} />}
+                      {middle > 0 && <span className="bg-mixed" style={{ width: `${(middle / tags.length) * 100}%` }} />}
+                      {watchCount > 0 && <span className="bg-watch" style={{ width: `${(watchCount / tags.length) * 100}%` }} />}
+                      {noData > 0 && <span className="bg-none" style={{ width: `${(noData / tags.length) * 100}%` }} />}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-label="Listing vs residents" className="mt-5 rounded-[20px] border border-line bg-surface p-4 shadow-sm">
         <div className="grid grid-cols-[1fr_1fr] gap-3 text-xs font-semibold uppercase tracking-wide text-muted">
           <span>Listing says</span><span>Residents show</span>
         </div>
@@ -179,7 +262,7 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
             return (
               <li key={id} className="grid grid-cols-[1fr_1fr] items-center gap-3 py-2 text-sm">
                 <span className="flex items-center gap-2"><Icon name={TAG_BY_ID[id].icon} size={16} /> {TAG_BY_ID[id].label}</span>
-                <button type="button" disabled={t.state === "none"} onClick={() => setOpen(id)} className="justify-self-start"><StatePill state={t.state} /></button>
+                <button type="button" disabled={t.state === "none"} onClick={() => setOpen(id)} className="min-h-11 justify-self-start"><StatePill state={t.state} /></button>
               </li>
             );
           })}
@@ -189,15 +272,15 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
       {(loves.length > 0 || watch.length > 0) && (
         <section className="mt-5 grid gap-3 sm:grid-cols-2">
           {loves.length > 0 && (
-            <div className="rounded-[var(--radius)] bg-good-bg p-4">
+            <div className="rounded-[20px] bg-good-bg p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-good"><ThumbsUp size={16} /> Residents love</h2>
-              <ul className="mt-2 space-y-1">{loves.map((t) => <li key={t.tagId}><button className="text-left text-sm underline-offset-2 hover:underline" onClick={() => setOpen(t.tagId)}>{TAG_BY_ID[t.tagId].label} — {t.summaryLine}</button></li>)}</ul>
+              <ul className="mt-2 space-y-1">{loves.map((t) => <li key={t.tagId}><button className="min-h-11 text-left text-sm underline-offset-2 hover:underline" onClick={() => setOpen(t.tagId)}>{TAG_BY_ID[t.tagId].label} — {t.summaryLine}</button></li>)}</ul>
             </div>
           )}
           {watch.length > 0 && (
-            <div className="rounded-[var(--radius)] bg-watch-bg p-4">
+            <div className="rounded-[20px] bg-watch-bg p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-watch"><AlertTriangle size={16} /> Watch out</h2>
-              <ul className="mt-2 space-y-1">{watch.map((t) => <li key={t.tagId}><button className="text-left text-sm underline-offset-2 hover:underline" onClick={() => setOpen(t.tagId)}>{TAG_BY_ID[t.tagId].label} — {t.summaryLine}</button></li>)}</ul>
+              <ul className="mt-2 space-y-1">{watch.map((t) => <li key={t.tagId}><button className="min-h-11 text-left text-sm underline-offset-2 hover:underline" onClick={() => setOpen(t.tagId)}>{TAG_BY_ID[t.tagId].label} — {t.summaryLine}</button></li>)}</ul>
             </div>
           )}
         </section>
@@ -206,7 +289,7 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
       <div className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5" role="group" aria-label="Highlight what matters to you">
         {DEALBREAKERS.map((d) => (
           <button key={d.id} aria-pressed={focus === d.id} onClick={() => setFocus(focus === d.id ? null : d.id)}
-            className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ${focus === d.id ? "border-accent bg-accent text-white" : "border-line bg-surface"}`}>
+            className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm ${focus === d.id ? "border-accent bg-accent text-white" : "border-line bg-surface"}`}>
             <Icon name={d.icon} size={14} /> {d.label}
           </button>
         ))}
@@ -216,8 +299,11 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
         {CATEGORIES.map((cat) => {
           const tags = b.tags.filter((t) => TAG_BY_ID[t.tagId].category === cat);
           return (
-            <div key={cat}>
-              <h2 className="mb-2 text-sm font-semibold text-muted">{cat}</h2>
+            <div key={cat} id={categoryId(cat)} className="scroll-mt-4">
+              <h2 className="mb-3 flex items-center gap-2 font-display text-lg font-semibold">
+                {tags[0] && <span className="grid h-8 w-8 place-items-center rounded-xl bg-surface shadow-sm"><Icon name={TAG_BY_ID[tags[0].tagId].icon} size={17} /></span>}
+                {cat}
+              </h2>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {tags.map((t) => <TagTile key={t.tagId} t={t} onOpen={() => setOpen(t.tagId)} highlight={focusTags.has(t.tagId)} />)}
               </div>
@@ -235,7 +321,7 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 p-3 backdrop-blur">
         <div className="mx-auto max-w-5xl">
-          <button onClick={() => setChecklist(true)} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-white">
+        <button onClick={() => setChecklist(true)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 font-semibold text-white">
             <CheckSquare size={18} /> Viewing checklist
           </button>
         </div>

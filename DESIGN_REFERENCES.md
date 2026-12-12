@@ -36,3 +36,17 @@ Patterns only: layout, hierarchy, spacing. No branding, copy or imagery copied.
 |---|---|---|
 | Freeform | [screen](https://mobbin.com/screens/7d438502-1bb9-45e8-a612-cfeb0417477d) | Centered icon, one-line heading, one-line next step |
 | Thrive Market | [screen](https://mobbin.com/screens/3e1f6d8b-6214-4eaf-9610-74802b1d606c) | Empty state followed by a fallback suggestion block |
+
+## v2
+| Product | Mobbin | Pattern we take |
+|---|---|---|
+| Airbnb | [screen](https://mobbin.com/screens/a2b6fd8b-c770-4bf0-b40c-64e075d6c9df) | Large pill search followed by image-led horizontal discovery rails |
+| Viator | [screen](https://mobbin.com/screens/1a0a4eef-bfe1-4559-b8d0-24e3353b0e63) | Ranked cards with clear number badges |
+| AllTrails | [screen](https://mobbin.com/screens/f05033c6-eaad-4709-99d7-c1c658a486b4) | A concise, attributed “Residents are saying” summary card |
+| Klook | [screen](https://mobbin.com/screens/512a1495-ae88-4d89-bf1c-d089f65706e7) | Editorial summary panel with supporting context |
+| Shopee | [screen](https://mobbin.com/screens/01469948-d4db-4aa2-a141-ffdbb30c1ff2) | A horizontal strip of linked video thumbnails |
+| Agoda | [screen](https://mobbin.com/screens/bc48318e-3c16-4ded-aab1-fd079784f6db) | At-a-glance category rows with segmented breakdown bars |
+| Vrbo | [screen](https://mobbin.com/screens/7c1399fe-7bd7-4bd1-9ae4-d2af0b100eed) | Neighborhood sections introduced by icon-led headings |
+| Realtor.com | [screen](https://mobbin.com/screens/a7f6a59a-7017-46eb-81a9-f74362c4f4c4) | Compact area cards with image, title and supporting details |
+| Perplexity | [screen](https://mobbin.com/screens/4ea08f69-9f99-40a6-bc83-f003dcd20d3c) | Vertical search steps with distinct active, completed and pending states |
+| TikTok AI search | [screen](https://mobbin.com/screens/ff0ac6e3-02aa-489e-8649-8fd4c5cf9ac8) | Search progress presented as a readable, count-bearing step list |
