@@ -22,7 +22,7 @@ export interface CardData {
 
 const EMPTY_FOCUS = new Set<string>();
 
-export function CompactAreaCard({ c, focusTags = EMPTY_FOCUS }: { c: CardData; focusTags?: Set<string> }) {
+export function CompactAreaCard({ c, focusTags = EMPTY_FOCUS, eagerThumbnail = false }: { c: CardData; focusTags?: Set<string>; eagerThumbnail?: boolean }) {
   const goodTags = c.tags
     .filter((tag) => tag.state === "good")
     .sort((a, b) => Number(focusTags.has(b.tagId)) - Number(focusTags.has(a.tagId)) || b.videoCount - a.videoCount)
@@ -36,7 +36,7 @@ export function CompactAreaCard({ c, focusTags = EMPTY_FOCUS }: { c: CardData; f
       <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-none-bg">
         {c.coverThumbnail && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={c.coverThumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+          <img src={c.coverThumbnail} alt="" loading={eagerThumbnail ? "eager" : "lazy"} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
         )}
       </span>
       <span className="min-w-0 flex-1">
@@ -75,8 +75,9 @@ export function Home({ cards }: { cards: CardData[] }) {
     const score = (card: CardData) => card.tags.filter((tag) => focusTags.has(tag.tagId) && tag.state !== "none").length;
     return [...happy].sort((a, b) => score(b) - score(a) || b.videoCount - a.videoCount);
   }, [areas, focus, focusTags]);
-  const lowDataAreas = [...areas]
-    .filter((card) => card.videoCount === 0 || card.lowData)
+  const happySlugs = new Set(sorted.map((card) => card.slug));
+  const lowDataAreas = areas
+    .filter((card) => (card.videoCount === 0 || card.lowData) && !happySlugs.has(card.slug))
     .sort((a, b) => a.videoCount - b.videoCount);
 
   const go = () => {
@@ -180,7 +181,7 @@ export function Home({ cards }: { cards: CardData[] }) {
           </div>
         </div>
         {sorted.length ? (
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {sorted.map((card) => <CompactAreaCard key={card.slug} c={card} focusTags={focusTags} />)}
           </div>
         ) : (

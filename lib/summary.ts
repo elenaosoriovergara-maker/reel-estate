@@ -2,9 +2,14 @@ import { TAG_BY_ID } from "./tags";
 import type { Building } from "./types";
 
 function labelList(labels: string[]): string {
-  if (labels.length < 2) return labels[0] ?? "";
-  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
-  return `${labels.slice(0, -1).join(", ")}, and ${labels.at(-1)}`;
+  const normalized = labels.map((label) => {
+    const firstWord = label.split(/\s+/, 1)[0];
+    if (/^[A-Z\d]+$/.test(firstWord)) return label;
+    return label.replace(/\S+/g, (word) => /^[A-Z\d]+$/.test(word) ? word : word.toLowerCase());
+  });
+  if (normalized.length < 2) return normalized[0] ?? "";
+  if (normalized.length === 2) return `${normalized[0]} and ${normalized[1]}`;
+  return `${normalized.slice(0, -1).join(", ")}, and ${normalized.at(-1)}`;
 }
 
 export function summarize(b: Building): string[] {

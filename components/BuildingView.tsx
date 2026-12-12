@@ -204,17 +204,33 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
 
       <section className="mt-5 rounded-[20px] border border-line bg-surface p-4 shadow-sm" aria-labelledby="glance-title">
         <h2 id="glance-title" className="font-display text-lg font-semibold">At a glance</h2>
+        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-[10px] text-muted" aria-label="At-a-glance legend">
+          {[
+            ["Good", "bg-good"],
+            ["Mixed", "bg-mixed"],
+            ["Once", "bg-teal-200"],
+            ["Watch", "bg-watch"],
+            ["No data", "bg-stone-200"],
+          ].map(([label, color]) => (
+            <span key={label} className="inline-flex items-center gap-1">
+              <span className={`h-2 w-2 rounded-full ${color}`} aria-hidden="true" />
+              {label}
+            </span>
+          ))}
+        </div>
         <ul className="mt-2 divide-y divide-line">
           {CATEGORIES.map((category) => {
             const tags = b.tags.filter((tag) => TAG_BY_ID[tag.tagId].category === category);
             const good = tags.filter((tag) => tag.state === "good").length;
-            const middle = tags.filter((tag) => tag.state === "mixed" || tag.state === "once").length;
+            const mixed = tags.filter((tag) => tag.state === "mixed").length;
+            const once = tags.filter((tag) => tag.state === "once").length;
             const watchCount = tags.filter((tag) => tag.state === "watch").length;
             const noData = tags.filter((tag) => tag.state === "none").length;
             const label = [
               ...(good ? [`${good} good`] : []),
+              ...(mixed ? [`${mixed} mixed`] : []),
+              ...(once ? [`${once} once`] : []),
               ...(watchCount ? [`${watchCount} watch`] : []),
-              ...(middle ? [`${middle} mixed/once`] : []),
             ];
             const firstTag = tags[0];
             return (
@@ -235,14 +251,15 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
                       {firstTag && <Icon name={TAG_BY_ID[firstTag.tagId].icon} size={16} />}
                       {category}
                       <span className="ml-auto text-right text-[10px] font-medium text-muted">
-                        {label.length ? label.join(" · ") : `${noData} no data`}
+                        {label.length ? label.join(" · ") : "No data yet"}
                       </span>
                     </span>
-                    <span className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-none-bg" aria-hidden="true">
+                    <span className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-stone-200" aria-hidden="true">
                       {good > 0 && <span className="bg-good" style={{ width: `${(good / tags.length) * 100}%` }} />}
-                      {middle > 0 && <span className="bg-mixed" style={{ width: `${(middle / tags.length) * 100}%` }} />}
+                      {mixed > 0 && <span className="bg-mixed" style={{ width: `${(mixed / tags.length) * 100}%` }} />}
+                      {once > 0 && <span className="bg-teal-200" style={{ width: `${(once / tags.length) * 100}%` }} />}
                       {watchCount > 0 && <span className="bg-watch" style={{ width: `${(watchCount / tags.length) * 100}%` }} />}
-                      {noData > 0 && <span className="bg-none" style={{ width: `${(noData / tags.length) * 100}%` }} />}
+                      {noData > 0 && <span className="bg-stone-200" style={{ width: `${(noData / tags.length) * 100}%` }} />}
                     </span>
                   </span>
                 </button>

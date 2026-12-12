@@ -85,9 +85,9 @@ export function LiveSearch({ nearby }: { nearby: CardData[] }) {
             <div className="mt-6">
               <h3 className="font-display text-lg font-semibold">Try a nearby area</h3>
               <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2">
-                {nearby.slice(0, 4).map((area) => (
+                {nearby.slice(0, 4).map((area, index) => (
                   <div key={area.slug} className="w-[82vw] max-w-[320px] shrink-0 snap-start">
-                    <CompactAreaCard c={area} />
+                    <CompactAreaCard c={area} eagerThumbnail={index === 0} />
                   </div>
                 ))}
               </div>
