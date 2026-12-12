@@ -160,11 +160,11 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">{b.kind === "area" ? "Area" : "Building"} · {b.area}</p>
         <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{b.name}</h1>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-          <VideoIcon size={14} /> {b.videoCount} resident {b.videoCount === 1 ? "video" : "videos"} · latest {fmtDate(b.latestVideoDate)}
+          <VideoIcon size={14} /> {b.videoCount} resident {b.videoCount === 1 ? "video" : "videos"}{b.latestVideoDate ? ` · latest ${fmtDate(b.latestVideoDate)}` : ""}
         </p>
         {b.lowData && (
           <p className="mt-3 flex items-start gap-2 rounded-xl bg-mixed-bg p-3 text-sm text-mixed">
-            <Info size={16} className="mt-0.5 shrink-0" /> Few videos so far. Treat these tags as early signals, not a verdict.
+            <Info size={16} className="mt-0.5 shrink-0" /> {b.videoCount === 0 ? "No resident videos found yet. Grey means no data, not no problem." : "Few videos so far. Treat these tags as early signals, not a verdict."}
           </p>
         )}
       </header>
