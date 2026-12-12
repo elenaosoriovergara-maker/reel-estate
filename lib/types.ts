@@ -50,4 +50,5 @@ export interface Building {
   tags: TagSummary[];
   videos: Video[];
   coverThumbnail: string | null;
+  searchStats?: { checked: number; adsOrAgents: number; unrelated: number };
 }

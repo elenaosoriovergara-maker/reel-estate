@@ -28,13 +28,13 @@ export function aggregate(videos: Video[], findings: Evidence[], now = Date.now(
       return f.tagId === tag.id && f.confidence >= MIN_CONF && v && (v.speakerType === "resident" || v.speakerType === "visitor");
     });
     // one finding per creator: cross-posts of the same clip on TikTok + Instagram count once
-    const byVideo = new Map<string, Evidence>();
+    const byCreator = new Map<string, Evidence>();
     for (const f of ev) {
       const k = vById.get(f.videoId)!.creatorHandle.toLowerCase();
-      const prev = byVideo.get(k);
-      if (!prev || f.confidence > prev.confidence) byVideo.set(k, f);
+      const prev = byCreator.get(k);
+      if (!prev || f.confidence > prev.confidence) byCreator.set(k, f);
     }
-    const kept = [...byVideo.values()].sort((a, b) => (vById.get(b.videoId)!.views - vById.get(a.videoId)!.views));
+    const kept = [...byCreator.values()].sort((a, b) => (vById.get(b.videoId)!.views - vById.get(a.videoId)!.views));
     let goodW = 0, probW = 0, good = 0, problem = 0;
     let latest: string | null = null;
     for (const f of kept) {

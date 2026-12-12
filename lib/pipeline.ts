@@ -40,13 +40,17 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
     },
     { limit: opts.candidates, projection: "basic" },
   );
+  progress({ stage: "Searching videos", found: basic.data.results.length });
+  const excludedIds = new Set(
+    basic.data.results.filter((c) => ["agent", "advert"].includes(classifySpeaker(c))).map((c) => c.id),
+  );
   let pre = basic.data.results.filter((c) => c.viewsCount && !["agent", "advert"].includes(classifySpeaker(c)));
-  progress({ stage: "Filtering residents", found: pre.length });
   if (hasLLM() && !opts.strict) {
     const keep = await prefilter(t.name, pre);
     const byId = new Map(pre.map((c) => [c.id, c]));
     pre = keep.map((id) => byId.get(id)!);
   }
+  progress({ stage: "Filtering residents", found: pre.length });
   progress({ stage: "Watching videos", found: pre.length });
   const ids = pre.slice(0, opts.detailed).map((c) => c.id);
   let detailed: OrianeContent[] = [];
@@ -77,6 +81,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   const videos: Video[] = [];
   const findings: Evidence[] = [];
   for (const { c, relevant: rel, speakerType, findings: f } of extracted) {
+    if (speakerType === "agent" || speakerType === "advert") excludedIds.add(c.id);
     if (!rel) continue;
     videos.push({
       id: c.id,
@@ -95,7 +100,13 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   }
   if (process.env.DEBUG) for (const x of extracted) console.log("  >", x.relevant, x.speakerType, x.c.profileHandle, x.findings.map((f) => `${f.tagId}:${f.sentiment}`).join(","));
   progress({ stage: "Building tags", found: videos.length });
-  return finalize(t, videos, findings);
+  const checked = basic.data.results.length;
+  const adsOrAgents = excludedIds.size;
+  return finalize(t, videos, findings, {
+    checked,
+    adsOrAgents,
+    unrelated: Math.max(0, checked - adsOrAgents - videos.length),
+  });
 }
 
 export function mergeBuildings(a: Building, b: Building): Building {
@@ -108,7 +119,12 @@ export function mergeBuildings(a: Building, b: Building): Building {
   return finalize(a, all, uniq);
 }
 
-function finalize(t: Pick<Building, "slug" | "name" | "area" | "kind" | "listingSays">, videos: Video[], findings: Evidence[]): Building {
+function finalize(
+  t: Pick<Building, "slug" | "name" | "area" | "kind" | "listingSays">,
+  videos: Video[],
+  findings: Evidence[],
+  searchStats?: Building["searchStats"],
+): Building {
   const tags = aggregate(videos, findings);
   const used = new Set(tags.flatMap((s) => s.evidence.map((e) => e.videoId)));
   const shown = videos.filter((v) => used.has(v.id)).sort((x, y) => y.views - x.views);
@@ -118,5 +134,6 @@ function finalize(t: Pick<Building, "slug" | "name" | "area" | "kind" | "listing
     slug: t.slug, name: t.name, area: t.area, kind: t.kind, listingSays: t.listingSays,
     videoCount: shown.length, latestVideoDate: latest, lowData: creators < 5, tags, videos: shown,
     coverThumbnail: shown.find((v) => v.thumbnailUrl)?.thumbnailUrl ?? null,
+    ...(searchStats ? { searchStats } : {}),
   };
 }

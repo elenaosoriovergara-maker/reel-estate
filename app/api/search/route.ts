@@ -35,7 +35,7 @@ export async function GET(req: Request) {
           { candidates: 40, detailed: 8 },
           (p) => send({ type: "progress", ...p }),
         );
-        try { await saveBuilding(b); } catch {}
+        await saveBuilding(b);
         send({ type: "done", building: b });
       } catch (e) {
         console.error(e);

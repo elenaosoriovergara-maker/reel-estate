@@ -3,7 +3,9 @@ import { promises as fs } from "fs";
 import path from "path";
 
 const BASE = "https://connect.oriane.xyz";
-const CACHE_DIR = path.join(process.cwd(), "data", "raw", "cache");
+const CACHE_DIR = process.env.VERCEL
+  ? path.join("/tmp", "reel-estate", "cache")
+  : path.join(process.cwd(), "data", "raw", "cache");
 
 export type Projection = "basic" | "default" | "full";
 
