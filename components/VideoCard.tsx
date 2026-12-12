@@ -1,21 +1,13 @@
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { Video } from "@/lib/types";
 import { fmtDate, fmtViews, PLATFORM_LABEL } from "@/lib/format";
+import { Thumb } from "./Thumb";
 
-export function VideoThumb({ v, className = "" }: { v: Video; className?: string }) {
+export function VideoThumb({ v, className = "", showViews = false }: { v: Video; className?: string; showViews?: boolean }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-none-bg ${className}`}>
-      {v.thumbnailUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={v.thumbnailUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-      )}
-      <span className="absolute inset-0 grid place-items-center">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white"><Play size={16} fill="currentColor" /></span>
-      </span>
-      <span className="absolute left-1.5 top-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-        {PLATFORM_LABEL[v.platform]}
-      </span>
-    </div>
+    <Thumb src={v.thumbnailUrl} platform={v.platform} seed={v.id} showControls className={`group relative overflow-hidden rounded-2xl bg-none-bg ${className}`}>
+      {showViews && <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">{fmtViews(v.views)} views</span>}
+    </Thumb>
   );
 }
 
@@ -29,8 +21,8 @@ export function VideoMeta({ v }: { v: Video }) {
 
 export function VideoRailCard({ v }: { v: Video }) {
   return (
-    <a href={v.url} target="_blank" rel="noopener noreferrer" className="group block w-36 shrink-0" aria-label={`Open video by @${v.creatorHandle} on ${PLATFORM_LABEL[v.platform]}`}>
-      <VideoThumb v={v} className="aspect-[9/14] w-36" />
+    <a href={v.url} target="_blank" rel="noopener noreferrer" className="group block w-40 shrink-0" aria-label={`Open video by @${v.creatorHandle} on ${PLATFORM_LABEL[v.platform]}`}>
+      <VideoThumb v={v} className="aspect-[9/14] w-40" />
       <p className="mt-1.5 truncate text-xs font-medium">@{v.creatorHandle}</p>
       <p className="flex items-center gap-1 text-[11px] text-muted">
         {fmtViews(v.views)} · {fmtDate(v.publishedAt)} <ExternalLink size={10} />

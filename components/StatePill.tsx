@@ -11,7 +11,7 @@ export const STATE_META: Record<TagState, { label: string; cls: string; dot: str
 export function StatePill({ state }: { state: TagState }) {
   const m = STATE_META[state];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium ${m.cls}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${m.cls}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
       {m.label}
     </span>

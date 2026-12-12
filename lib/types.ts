@@ -51,4 +51,5 @@ export interface Building {
   videos: Video[];
   coverThumbnail: string | null;
   note?: string;
+  searchStats?: { checked: number; adsOrAgents: number; unrelated: number };
 }

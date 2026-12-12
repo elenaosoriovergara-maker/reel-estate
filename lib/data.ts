@@ -7,7 +7,7 @@ const DIR = path.join(process.cwd(), "data", "buildings");
 export async function allBuildings(): Promise<Building[]> {
   const files = (await fs.readdir(DIR)).filter((f) => f.endsWith(".json"));
   const list = await Promise.all(files.map(async (f) => JSON.parse(await fs.readFile(path.join(DIR, f), "utf8")) as Building));
-  return list.filter((b) => b.videoCount > 0).sort((a, b) => b.videoCount - a.videoCount);
+  return list.sort((a, b) => b.videoCount - a.videoCount);
 }
 
 export async function getBuilding(slug: string): Promise<Building | null> {

@@ -88,6 +88,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   );
   const geoIds = new Set(geo.map((c) => c.id));
   const found = new Map([...text, ...geo, ...tour].map((c) => [c.id, c]));
+  const excludedIds = new Set([...found.values()].filter((c) => ["agent", "advert"].includes(classifySpeaker(c))).map((c) => c.id));
   let pre = [...found.values()].filter((c) => c.viewsCount && !opts.seen?.has(c.id) && !["agent", "advert"].includes(classifySpeaker(c)));
   progress({ stage: "Filtering residents", found: pre.length });
   if (hasLLM() && !opts.strict && pre.length) {
@@ -130,6 +131,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   const videos: Video[] = [];
   const findings: Evidence[] = [];
   for (const { c, relevant: rel, speakerType, findings: f } of extracted) {
+    if (speakerType === "agent" || speakerType === "advert") excludedIds.add(c.id);
     if (!rel) continue;
     videos.push({
       id: c.id,
@@ -148,7 +150,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   }
   if (process.env.DEBUG) for (const x of extracted) console.log("  >", x.relevant, x.speakerType, x.c.profileHandle, x.findings.map((f) => `${f.tagId}:${f.sentiment}`).join(","));
   progress({ stage: "Building tags", found: videos.length });
-  return finalize(t, videos, findings);
+  return finalize(t, videos, findings, { checked: found.size, adsOrAgents: excludedIds.size, unrelated: Math.max(0, found.size - excludedIds.size - videos.length) });
 }
 
 export function mergeBuildings(a: Building, b: Building): Building {
@@ -161,7 +163,7 @@ export function mergeBuildings(a: Building, b: Building): Building {
   return finalize(a, all, uniq);
 }
 
-function finalize(t: Pick<Building, "slug" | "name" | "area" | "kind" | "listingSays">, videos: Video[], findings: Evidence[]): Building {
+function finalize(t: Pick<Building, "slug" | "name" | "area" | "kind" | "listingSays">, videos: Video[], findings: Evidence[], searchStats?: Building["searchStats"]): Building {
   const tags = aggregate(videos, findings);
   const used = new Set(tags.flatMap((s) => s.evidence.map((e) => e.videoId)));
   const shown = videos.filter((v) => used.has(v.id)).sort((x, y) => y.views - x.views);
@@ -171,5 +173,6 @@ function finalize(t: Pick<Building, "slug" | "name" | "area" | "kind" | "listing
     slug: t.slug, name: t.name, area: t.area, kind: t.kind, listingSays: t.listingSays,
     videoCount: shown.length, latestVideoDate: latest, lowData: creators < 5, tags, videos: shown,
     coverThumbnail: shown.find((v) => v.thumbnailUrl)?.thumbnailUrl ?? null,
+    ...(searchStats ? { searchStats } : {}),
   };
 }
