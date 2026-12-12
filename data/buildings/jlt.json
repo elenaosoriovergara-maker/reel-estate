@@ -8,9 +8,9 @@
   "pool",
   "parking_resident"
  ],
- "videoCount": 5,
+ "videoCount": 9,
  "latestVideoDate": "2026-12-04T02:16:31.000Z",
- "lowData": true,
+ "lowData": false,
  "tags": [
   {
    "tagId": "parking_resident",
@@ -173,13 +173,22 @@
   },
   {
    "tagId": "sports",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-05-27T11:40:04.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "sports",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "go for a real play",
+     "confidence": 0.7,
+     "videoId": "cnt_750d3d37a0c22076eafe9e49d5ae"
+    }
+   ]
   },
   {
    "tagId": "kids_area",
@@ -243,7 +252,7 @@
      "tagId": "pets",
      "sentiment": "good",
      "evidenceType": "seen",
-     "quote": "stray cats in my neighborhood",
+     "quote": "Currently a lot of kittens live here",
      "confidence": 0.9,
      "videoId": "cnt_88a20099de8b12196a4db109fb89"
     }
@@ -301,22 +310,39 @@
   },
   {
    "tagId": "view",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
-   "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "state": "mixed",
+   "videoCount": 2,
+   "goodCount": 1,
+   "problemCount": 1,
+   "latestDate": "2026-10-30T09:58:53.000Z",
+   "summaryLine": "1 of 2 videos report a problem",
+   "evidence": [
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "Movies under the stars, surrounded by the skyline",
+     "confidence": 0.8,
+     "videoId": "cnt_6e7961088699401c4c7aae673521"
+    },
+    {
+     "tagId": "view",
+     "sentiment": "problem",
+     "evidenceType": "said",
+     "quote": "I can't have my building view be more buildings",
+     "confidence": 0.8,
+     "videoId": "cnt_2fd921368e92a245e72e21f49a93"
+    }
+   ]
   },
   {
    "tagId": "shops",
    "state": "good",
-   "videoCount": 2,
-   "goodCount": 2,
+   "videoCount": 3,
+   "goodCount": 3,
    "problemCount": 0,
    "latestDate": "2026-12-01T08:29:42.000Z",
-   "summaryLine": "2 of 2 videos report it positively",
+   "summaryLine": "3 of 3 videos report it positively",
    "evidence": [
     {
      "tagId": "shops",
@@ -325,6 +351,14 @@
      "quote": "there were a lot of cute restaurants and cafes",
      "confidence": 0.9,
      "videoId": "cnt_6935cf766df3fc9b69736887a55f"
+    },
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "semi-permanent makeup at Contour Beauty in JLT",
+     "confidence": 0.9,
+     "videoId": "cnt_f079eeedb6e01b7f7f3e95060c94"
     },
     {
      "tagId": "shops",
@@ -339,6 +373,32 @@
  ],
  "videos": [
   {
+   "id": "cnt_6e7961088699401c4c7aae673521",
+   "url": "https://www.instagram.com/reel/DfHT-UgIQv1/",
+   "platform": "instagram",
+   "platformId": "DfHT-UgIQv1",
+   "creatorHandle": "tanweerahamed",
+   "creatorName": "Tanweer Ahmed",
+   "views": 187315,
+   "publishedAt": "2026-10-30T09:58:53.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfHT-UgIQv1/thumbnail.webp",
+   "caption": "🇦🇪Wait… Dubai has a movie night with THIS view 🎬🍿 \nMovies under the stars, surrounded by the skyline!\n\n📍 JLT Cinema Under the Stars, JLT Park\n🗓 Every Saturday evening\n⏰ 7:30 PM 🎬🍿\n\nSend this t",
+   "speakerType": "visitor"
+  },
+  {
+   "id": "cnt_750d3d37a0c22076eafe9e49d5ae",
+   "url": "https://www.instagram.com/reel/DYWxs70sGOz/",
+   "platform": "instagram",
+   "platformId": "DYWxs70sGOz",
+   "creatorHandle": "rima.sharifii",
+   "creatorName": "Rima Sharifi",
+   "views": 160692,
+   "publishedAt": "2026-05-27T11:40:04.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DYWxs70sGOz/thumbnail.webp",
+   "caption": "🎾You follow the trend and sit between the crowed, I take my courage in and go for a real play🎾\n\n🩷We are different baby 🩷\n\n#tennis #tennisislife #setpoint #dubai #jlt",
+   "speakerType": "resident"
+  },
+  {
    "id": "cnt_6935cf766df3fc9b69736887a55f",
    "url": "https://www.tiktok.com/@elena.corsiglia/video/7699115478110801184",
    "platform": "tiktok",
@@ -352,6 +412,19 @@
    "speakerType": "resident"
   },
   {
+   "id": "cnt_f079eeedb6e01b7f7f3e95060c94",
+   "url": "https://www.tiktok.com/@yasminesays/video/7671700853153090836",
+   "platform": "tiktok",
+   "platformId": "7671700853153090836",
+   "creatorHandle": "yasminesays",
+   "creatorName": "Yasmine Shaban",
+   "views": 31600,
+   "publishedAt": "2026-08-08T16:37:34.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7671700853153090836/thumbnail.webp",
+   "caption": "Absolutely worth every penny if you’re a girlie living in Dubai: 💅🏼@casahabibti  🧘🏽‍♀️@the.reformerypilates 🏋🏽‍♀️@1Rebel_UAE  🍳@Circle  💄@conture_beauty_dubai  #dubai🇦🇪 #dubailife #dubaigirl",
+   "speakerType": "visitor"
+  },
+  {
    "id": "cnt_88a20099de8b12196a4db109fb89",
    "url": "https://www.tiktok.com/@elena.corsiglia/video/7715266874837159201",
    "platform": "tiktok",
@@ -363,6 +436,19 @@
    "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7715266874837159201/thumbnail.webp",
    "caption": "I signed up for 2 shifts a week, through the local charity called JLT Cats. There are multiple cat houses around JLT that need volunteers so If you are around and want to get involved or foster a kitt",
    "speakerType": "resident"
+  },
+  {
+   "id": "cnt_2fd921368e92a245e72e21f49a93",
+   "url": "https://www.instagram.com/reel/DfCKZo7snhN/",
+   "platform": "instagram",
+   "platformId": "DfCKZo7snhN",
+   "creatorHandle": "aaina_pahwa",
+   "creatorName": "Aaina Pahwa",
+   "views": 29048,
+   "publishedAt": "2026-10-28T10:00:59.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfCKZo7snhN/thumbnail.webp",
+   "caption": "That view is something else 🥹 I’m 21/100 apartments and dare I say I THINK I might have found the one @bayutuae \n\nI think there’s nothing you can do to mentally prepare for a decision like this but I",
+   "speakerType": "visitor"
   },
   {
    "id": "cnt_bb494398de7a16817a977b2291cb",
@@ -404,5 +490,5 @@
    "speakerType": "resident"
   }
  ],
- "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7699115478110801184/thumbnail.webp"
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfHT-UgIQv1/thumbnail.webp"
 }

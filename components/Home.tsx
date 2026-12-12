@@ -75,7 +75,7 @@ export function Home({ cards }: { cards: CardData[] }) {
 
   const go = () => {
     if (active >= 0 && matches[active]) return router.push(`/b/${matches[active].slug}`);
-    const exact = cards.find((c) => c.name.toLowerCase() === q.trim().toLowerCase());
+    const exact = cards.find((c) => [c.name, c.area].some((n) => n.toLowerCase() === q.trim().toLowerCase()));
     if (exact) return router.push(`/b/${exact.slug}`);
     if (q.trim().length > 1) router.push(`/search?q=${encodeURIComponent(q.trim())}`);
   };

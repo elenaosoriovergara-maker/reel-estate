@@ -58,6 +58,7 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
   const relevant = detailed.filter((c) => aliases.some((a) => textOf(c).includes(a)) && c.profileHandle && c.platform && c.viewsCount != null && c.publishedAt);
   progress({ stage: "Reading transcripts", found: relevant.length });
   const llm = new Map<string, Extraction>();
+  const failed = new Set<string>();
   if (hasLLM() && relevant.length) {
     for (let i = 0; i < relevant.length; i += 6) {
       try {
@@ -65,12 +66,13 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
         part.forEach((v, k) => llm.set(k, v));
       } catch (err) {
         console.error("extract failed", String(err).slice(0, 160));
+        relevant.slice(i, i + 6).forEach((c) => failed.add(c.id));
       }
     }
   }
   const extracted = relevant.map((c) => {
     const e = llm.get(c.id);
-    return e ? { c, ...e } : { c, relevant: !hasLLM(), speakerType: classifySpeaker(c), findings: extractFindings(c) };
+    return e ? { c, ...e } : { c, relevant: !hasLLM() || failed.has(c.id), speakerType: classifySpeaker(c), findings: extractFindings(c) };
   });
   const videos: Video[] = [];
   const findings: Evidence[] = [];

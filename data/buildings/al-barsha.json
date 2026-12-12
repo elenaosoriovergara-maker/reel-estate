@@ -8,7 +8,7 @@
   "shops",
   "parking_resident"
  ],
- "videoCount": 1,
+ "videoCount": 2,
  "latestVideoDate": "2026-11-29T03:54:58.000Z",
  "lowData": true,
  "tags": [
@@ -144,13 +144,22 @@
   },
   {
    "tagId": "pool",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-11-02T13:52:10.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "pool",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "Work From Park in Al Barsha Pond Park",
+     "confidence": 0.8,
+     "videoId": "cnt_cca6188b351849ff7bec40edae26"
+    }
+   ]
   },
   {
    "tagId": "gym",
@@ -174,9 +183,9 @@
     {
      "tagId": "sports",
      "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "there's fitness tracks",
-     "confidence": 0.9,
+     "evidenceType": "seen",
+     "quote": "fitness tracks",
+     "confidence": 0.8,
      "videoId": "cnt_d3a9572d3a8a795e744438394ed2"
     }
    ]
@@ -193,8 +202,8 @@
     {
      "tagId": "kids_area",
      "sentiment": "good",
-     "evidenceType": "said",
-     "quote": "they found the playground already",
+     "evidenceType": "seen",
+     "quote": "they found a playground already",
      "confidence": 0.9,
      "videoId": "cnt_d3a9572d3a8a795e744438394ed2"
     }
@@ -313,6 +322,19 @@
  ],
  "videos": [
   {
+   "id": "cnt_cca6188b351849ff7bec40edae26",
+   "url": "https://www.tiktok.com/@dubaimunicipality/video/7703571538913561863",
+   "platform": "tiktok",
+   "platformId": "7703571538913561863",
+   "creatorHandle": "dubaimunicipality",
+   "creatorName": "Dubai Municipality",
+   "views": 406800,
+   "publishedAt": "2026-11-02T13:52:10.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7703571538913561863/thumbnail.webp",
+   "caption": "في وجهة \"العمل من الحديقة\" بحديقة بحيرة البرشاء، التقينا بعدد من الزوّار، وتعرّفنا إلى آرائهم حول هذه التجربة الجديدة، وكيف أسهمت الطبيعة والمساحات المفتوحة في جعل يوم عملهم أكثر حيوية وتحفيزاً للإنتا",
+   "speakerType": "visitor"
+  },
+  {
    "id": "cnt_d3a9572d3a8a795e744438394ed2",
    "url": "https://www.tiktok.com/@thepoppyowen/video/7713436813918063894",
    "platform": "tiktok",
@@ -326,5 +348,5 @@
    "speakerType": "resident"
   }
  ],
- "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7713436813918063894/thumbnail.webp"
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7703571538913561863/thumbnail.webp"
 }

@@ -1,5 +1,6 @@
 import { runPipeline, slugify } from "@/lib/pipeline";
 import { getBuilding, saveBuilding } from "@/lib/data";
+import { TARGETS } from "@/data/targets";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,6 +18,13 @@ export async function GET(req: Request) {
       }
       const slug = `live-${slugify(q)}`;
       try {
+        const lq = q.toLowerCase();
+        const known = TARGETS.find((t) => t.aliases.includes(lq) || t.name.toLowerCase() === lq || t.area.toLowerCase() === lq);
+        const seeded = known && (await getBuilding(known.slug));
+        if (seeded) {
+          send({ type: "done", building: seeded });
+          return controller.close();
+        }
         const cached = await getBuilding(slug);
         if (cached) {
           send({ type: "done", building: cached });
