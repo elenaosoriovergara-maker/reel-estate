@@ -36,7 +36,7 @@ function match(values: string[], fuzzy: boolean) {
   return { [fuzzy ? "includesFuzzy" : "includesExactly"]: { values } };
 }
 
-export async function runPipeline(t: Target, opts: { candidates: number; detailed: number; strict?: boolean; relaxed?: boolean }, progress: Progress = () => {}): Promise<Building> {
+export async function runPipeline(t: Target, opts: { candidates: number; detailed: number; strict?: boolean; relaxed?: boolean; seen?: Set<string> }, progress: Progress = () => {}): Promise<Building> {
   const since = new Date(Date.now() - 2 * 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
   const fuzzy = !!opts.relaxed;
   const aliasFields = fuzzy ? TEXT_FIELDS : ["caption", "transcript"];
@@ -68,21 +68,20 @@ export async function runPipeline(t: Target, opts: { candidates: number; detaile
     },
     { limit: opts.candidates, projection: "basic" },
   );
-  let pre = basic.data.results.filter((c) => c.viewsCount && !["agent", "advert"].includes(classifySpeaker(c)));
+  let pre = basic.data.results.filter((c) => c.viewsCount && !opts.seen?.has(c.id) && !["agent", "advert"].includes(classifySpeaker(c)));
   progress({ stage: "Filtering residents", found: pre.length });
-  if (hasLLM() && !opts.strict && pre.length > opts.detailed) {
+  if (hasLLM() && !opts.strict && pre.length) {
     try {
       const keep = await prefilter(t.name, pre);
-      if (keep.length) {
-        const byId = new Map(pre.map((c) => [c.id, c]));
-        pre = keep.map((id) => byId.get(id)!);
-      }
+      const byId = new Map(pre.map((c) => [c.id, c]));
+      pre = keep.length ? keep.map((id) => byId.get(id)!) : pre.slice(0, 3);
     } catch (err) {
       console.error("prefilter failed", String(err).slice(0, 160));
     }
   }
   progress({ stage: "Watching videos", found: pre.length });
   const ids = pre.slice(0, opts.detailed).map((c) => c.id);
+  ids.forEach((id) => opts.seen?.add(id));
   let detailed: OrianeContent[] = [];
   if (ids.length) {
     const d = await searchContents({ operator: "and", filters: { id: { includes: ids } } }, { limit: ids.length, projection: "default" });
