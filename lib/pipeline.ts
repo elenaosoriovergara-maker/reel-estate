@@ -30,6 +30,8 @@ export function slugify(s: string) {
 
 const RES = ["my apartment", "my building", "i live", "we live", "living in", "moved to", "my rent", "tenant", "landlord", "pros and cons", "neighbourhood", "neighborhood", "apartment tour", "my flat", "my home", "the community", "live here", "lived in"];
 
+const TEXT_FIELDS = ["caption", "transcript", "onScreenText", "hashtags", "locationName", "locationCity"];
+
 function match(values: string[], fuzzy: boolean) {
   return { [fuzzy ? "includesFuzzy" : "includesExactly"]: { values } };
 }
@@ -37,28 +39,29 @@ function match(values: string[], fuzzy: boolean) {
 export async function runPipeline(t: Target, opts: { candidates: number; detailed: number; strict?: boolean; relaxed?: boolean }, progress: Progress = () => {}): Promise<Building> {
   const since = new Date(Date.now() - 2 * 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
   const fuzzy = !!opts.relaxed;
-  const aliasFilters: Record<string, unknown> = {
-    caption: match(t.aliases, fuzzy),
-    transcript: match(t.aliases, fuzzy),
-  };
+  const aliasFields = fuzzy ? TEXT_FIELDS : ["caption", "transcript"];
+  const dubaiFields = fuzzy ? ["caption", "transcript", "onScreenText", "hashtags", "locationName", "locationCity"] : ["caption", "transcript"];
+  const aliasExact: Record<string, unknown> = Object.fromEntries(aliasFields.map((f) => [f, { includesExactly: { values: t.aliases } }]));
+  // fuzzy matching does partial-word matching, so only apply it to multi-word or longer aliases
+  // (otherwise "ritaj" also matches "beritajateng")
+  const fuzzyOk = t.aliases.filter((a) => a.includes(" ") || a.length >= 6);
+  const aliasQuery: unknown = fuzzy && fuzzyOk.length
+    ? { operator: "or", queries: [
+        { operator: "or", filters: aliasExact },
+        { operator: "or", filters: Object.fromEntries(aliasFields.map((f) => [f, match(fuzzyOk, true)])) },
+      ] }
+    : { operator: "or", filters: aliasExact };
   const dubaiFilters: Record<string, unknown> = {
     locationCountryCode: { includes: ["AE"] },
-    caption: match(["dubai"], fuzzy),
-    transcript: match(["dubai"], fuzzy),
+    ...Object.fromEntries(dubaiFields.map((f) => [f, match(["dubai"], fuzzy)])),
   };
-  if (fuzzy) {
-    for (const f of ["onScreenText", "hashtags", "locationName", "locationCity"]) {
-      aliasFilters[f] = match(t.aliases, true);
-      dubaiFilters[f] = match(["dubai"], true);
-    }
-  }
   progress({ stage: "Searching videos" });
   const basic = await searchContents(
     {
       operator: "and",
       filters: { publishedAt: { after: since }, ...(fuzzy ? {} : { hasTranscript: true }) },
       queries: [
-        { operator: "or", filters: aliasFilters },
+        aliasQuery,
         { operator: "or", filters: dubaiFilters },
         ...(opts.strict ? [{ operator: "or", filters: { caption: { includesExactly: { values: RES } }, transcript: { includesExactly: { values: RES } } } }] : []),
       ],
