@@ -1,6 +1,6 @@
 {
  "slug": "live-jbr",
- "name": "JBR",
+ "name": "Jbr",
  "area": "Dubai",
  "kind": "building",
  "listingSays": [
@@ -8,8 +8,8 @@
   "gym",
   "parking_resident"
  ],
- "videoCount": 0,
- "latestVideoDate": null,
+ "videoCount": 3,
+ "latestVideoDate": "2026-11-09T18:36:55.000Z",
  "lowData": true,
  "tags": [
   {
@@ -144,23 +144,49 @@
   },
   {
    "tagId": "pool",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "good",
+   "videoCount": 2,
+   "goodCount": 2,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-10-27T16:36:53.000Z",
+   "summaryLine": "2 of 2 videos report it positively",
+   "evidence": [
+    {
+     "tagId": "pool",
+     "sentiment": "good",
+     "evidenceType": "seen",
+     "quote": "Standing by the pool",
+     "confidence": 0.8,
+     "videoId": "cnt_6edbb0f16aeb16b2e710258eaacd"
+    },
+    {
+     "tagId": "pool",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "rooftop infinity pool",
+     "confidence": 0.8,
+     "videoId": "cnt_ed076b4b1504935f998dd9f4560c"
+    }
+   ]
   },
   {
    "tagId": "gym",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-07-27T15:17:07.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "gym",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "getting a workout in",
+     "confidence": 0.7,
+     "videoId": "cnt_6edbb0f16aeb16b2e710258eaacd"
+    }
+   ]
   },
   {
    "tagId": "sports",
@@ -274,30 +300,90 @@
   },
   {
    "tagId": "view",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-10-27T16:36:53.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "view",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "views from this one are just unmatched",
+     "confidence": 0.9,
+     "videoId": "cnt_ed076b4b1504935f998dd9f4560c"
+    }
+   ]
   },
   {
    "tagId": "shops",
-   "state": "none",
-   "videoCount": 0,
-   "goodCount": 0,
+   "state": "once",
+   "videoCount": 1,
+   "goodCount": 1,
    "problemCount": 0,
-   "latestDate": null,
-   "summaryLine": "Not found in resident videos",
-   "evidence": []
+   "latestDate": "2026-11-09T18:36:55.000Z",
+   "summaryLine": "1 video reports it positively",
+   "evidence": [
+    {
+     "tagId": "shops",
+     "sentiment": "good",
+     "evidenceType": "said",
+     "quote": "grabbing a matcha from Matcha Tokyo on JBR",
+     "confidence": 0.9,
+     "videoId": "cnt_bb136b6cf5f92eb5d247a737c791"
+    }
+   ]
   }
  ],
- "videos": [],
- "coverThumbnail": null,
+ "videos": [
+  {
+   "id": "cnt_6edbb0f16aeb16b2e710258eaacd",
+   "url": "https://www.tiktok.com/@elena.corsiglia/video/7667227106149010720",
+   "platform": "tiktok",
+   "platformId": "7667227106149010720",
+   "creatorHandle": "elena.corsiglia",
+   "creatorName": "Elena Corsiglia | Dubai life",
+   "views": 175000,
+   "publishedAt": "2026-07-27T15:17:07.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7667227106149010720/thumbnail.webp",
+   "caption": "A few days by the beach, slow mornings, incredible food, and the perfect Dubai skyline views. 🌊✨  Loved my stay at Mövenpick Jumeirah Beach right in the heart of JBR, just steps away from the beach a",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_bb136b6cf5f92eb5d247a737c791",
+   "url": "https://www.tiktok.com/@emmarobertts_/video/7706242539644325152",
+   "platform": "tiktok",
+   "platformId": "7706242539644325152",
+   "creatorHandle": "emmarobertts_",
+   "creatorName": "Emma Roberts",
+   "views": 97100,
+   "publishedAt": "2026-11-09T18:36:55.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7706242539644325152/thumbnail.webp",
+   "caption": "spend a Sunday living in Dubai with MEEE!!! matcha, beach club & a roast what more could you want #dubai #dubailife #lifeindubai #thepalm #dubaifood ",
+   "speakerType": "resident"
+  },
+  {
+   "id": "cnt_ed076b4b1504935f998dd9f4560c",
+   "url": "https://www.tiktok.com/@emmarobertts_/video/7701387501314772246",
+   "platform": "tiktok",
+   "platformId": "7701387501314772246",
+   "creatorHandle": "emmarobertts_",
+   "creatorName": "Emma Roberts",
+   "views": 74100,
+   "publishedAt": "2026-10-27T16:36:53.000Z",
+   "thumbnailUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7701387501314772246/thumbnail.webp",
+   "caption": "a fun saturday morning living in Dubai ✨ pilates in the sky & the best breakfast burrito #dubai #dubailife #lifeindubai #dubaipilates #dubai🇦🇪 ",
+   "speakerType": "resident"
+  }
+ ],
+ "coverThumbnail": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7667227106149010720/thumbnail.webp",
  "searchStats": {
-  "checked": 40,
-  "adsOrAgents": 10,
-  "unrelated": 30
- }
+  "checked": 61,
+  "adsOrAgents": 14,
+  "unrelated": 43,
+  "residentRetry": true
+ },
+ "webPosts": []
 }

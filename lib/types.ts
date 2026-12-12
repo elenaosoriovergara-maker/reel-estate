@@ -1,8 +1,19 @@
 export type Platform = "tiktok" | "instagram" | "youtube";
 export type TagState = "good" | "mixed" | "watch" | "once" | "none";
 export type Sentiment = "good" | "problem";
+export type TagId = string;
 export type EvidenceType = "seen" | "said";
 export type SpeakerType = "resident" | "visitor" | "agent" | "advert";
+
+export interface WebPost {
+  url: string;
+  site: string;
+  title: string;
+  date: string | null;
+  quote: string;
+  tagIds: TagId[];
+  sentiment: "good" | "problem" | "neutral";
+}
 
 export interface Video {
   id: string;
@@ -50,5 +61,6 @@ export interface Building {
   tags: TagSummary[];
   videos: Video[];
   coverThumbnail: string | null;
-  searchStats?: { checked: number; adsOrAgents: number; unrelated: number };
+  webPosts?: WebPost[];
+  searchStats?: { checked: number; adsOrAgents: number; unrelated: number; residentRetry?: boolean };
 }

@@ -1,10 +1,11 @@
 import { runPipeline, slugify } from "@/lib/pipeline";
 import { getBuilding, saveBuilding } from "@/lib/data";
 import { TARGETS } from "@/data/targets";
+import { searchWeb } from "@/lib/web";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export async function GET(req: Request) {
   const q = (new URL(req.url).searchParams.get("q") ?? "").trim().slice(0, 60);
@@ -21,20 +22,40 @@ export async function GET(req: Request) {
         const lq = q.toLowerCase();
         const known = TARGETS.find((t) => t.aliases.includes(lq) || t.name.toLowerCase() === lq || t.area.toLowerCase() === lq);
         const seeded = known && (await getBuilding(known.slug));
-        if (seeded) {
+        if (seeded && Array.isArray(seeded.webPosts)) {
           send({ type: "done", building: seeded });
           return controller.close();
         }
         const cached = await getBuilding(slug);
-        if (cached) {
+        if (cached && Array.isArray(cached.webPosts)) {
           send({ type: "done", building: cached });
           return controller.close();
         }
-        const b = await runPipeline(
-          { slug, name: q.replace(/\b\w/g, (c) => c.toUpperCase()), area: "Dubai", kind: "building", aliases: [q.toLowerCase()], listingSays: ["pool", "gym", "parking_resident"] },
+        const target = { slug, name: q.replace(/\b\w/g, (c) => c.toUpperCase()), area: "Dubai", kind: "building" as const, aliases: [lq], listingSays: ["pool", "gym", "parking_resident"] };
+        const webPostsPromise = searchWeb(target.name);
+        let b = await runPipeline(
+          target,
           { candidates: 40, detailed: 8 },
           (p) => send({ type: "progress", ...p }),
         );
+        if (b.videoCount === 0) {
+          const firstPass = b;
+          send({ type: "progress", stage: "Trying resident-only search" });
+          const retry = await runPipeline(
+            target,
+            { candidates: 40, detailed: 8, strict: true },
+            (p) => send({ type: "progress", ...p }),
+          );
+          if (retry.videoCount > 0) b = retry;
+          b.searchStats = {
+            checked: (firstPass.searchStats?.checked ?? 0) + (retry.searchStats?.checked ?? 0),
+            adsOrAgents: (firstPass.searchStats?.adsOrAgents ?? 0) + (retry.searchStats?.adsOrAgents ?? 0),
+            unrelated: (firstPass.searchStats?.unrelated ?? 0) + (retry.searchStats?.unrelated ?? 0),
+            residentRetry: true,
+          };
+        }
+        send({ type: "progress", stage: "Reading web posts" });
+        b.webPosts = await webPostsPromise;
         await saveBuilding(b);
         send({ type: "done", building: b });
       } catch (e) {

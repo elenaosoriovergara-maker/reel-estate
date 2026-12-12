@@ -11,6 +11,7 @@ import { summarize } from "@/lib/summary";
 import { Icon } from "./Icon";
 import { StatePill, STATE_META } from "./StatePill";
 import { VideoMeta, VideoRailCard, VideoThumb } from "./VideoCard";
+import { WebPosts } from "./WebPosts";
 
 function categoryId(category: string) {
   return `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -402,6 +403,7 @@ export function BuildingView({ b, backHref = "/" }: { b: Building; backHref?: st
           <div className="no-scrollbar -mx-5 flex gap-3 overflow-x-auto px-5 pb-2">{b.videos.map((v) => <VideoRailCard key={v.id} v={v} />)}</div>
         </section>
       )}
+      <WebPosts posts={b.webPosts ?? []} />
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 p-3 backdrop-blur">
         <div className="mx-auto max-w-5xl">

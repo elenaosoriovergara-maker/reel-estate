@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Check, Eye, FileText, Loader2, Search, SearchX, Tags, UsersRound, AlertCircle } from "lucide-react";
+import { ArrowLeft, Check, Eye, FileText, Globe, Loader2, Search, SearchX, Tags, UsersRound, AlertCircle } from "lucide-react";
 import type { Building } from "@/lib/types";
 import { BuildingView } from "./BuildingView";
 import { CompactAreaCard, type CardData } from "./Home";
+import { WebPosts } from "./WebPosts";
 
 const STAGES = [
   { label: "Searching videos", count: "videos found", Icon: Search },
@@ -14,6 +15,8 @@ const STAGES = [
   { label: "Watching videos", count: "videos to review", Icon: Eye },
   { label: "Reading transcripts", count: "videos checked", Icon: FileText },
   { label: "Building tags", count: "resident videos", Icon: Tags },
+  { label: "Trying resident-only search", count: "videos found", Icon: UsersRound },
+  { label: "Reading web posts", count: "posts found", Icon: Globe },
 ];
 
 export function LiveSearch({ nearby }: { nearby: CardData[] }) {
@@ -44,7 +47,7 @@ export function LiveSearch({ nearby }: { nearby: CardData[] }) {
             if (m.type === "progress") {
               const i = STAGES.findIndex((item) => item.label === m.stage);
               if (i >= 0) {
-                setStage(i);
+                setStage((current) => Math.max(current, i));
                 if (m.found != null) setCounts((current) => ({ ...current, [i]: m.found }));
               }
             }
@@ -77,10 +80,11 @@ export function LiveSearch({ nearby }: { nearby: CardData[] }) {
             <h2 id="empty-title" className="mt-3 font-display text-xl font-semibold">No resident videos yet</h2>
             {b.searchStats && (
               <p className="mt-2 text-sm leading-6 text-muted">
-                We checked {b.searchStats.checked} public videos that mention “{q}”. {b.searchStats.adsOrAgents} were agents or ads, the rest weren&apos;t about living there.
+                We checked {b.searchStats.checked} public videos that mention “{q}”. {b.searchStats.adsOrAgents} were agents or ads, the rest weren&apos;t about living there.{b.searchStats.residentRetry ? " We also tried a resident-only search." : ""}
               </p>
             )}
           </div>
+          <WebPosts posts={b.webPosts ?? []} />
           {nearby.length > 0 && (
             <div className="mt-6">
               <h3 className="font-display text-lg font-semibold">Try a nearby area</h3>
